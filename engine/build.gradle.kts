@@ -34,7 +34,7 @@ dependencies {
 
     // Flutter embedding — ONLY in bridge/ module
     // Provided by host Flutter app at runtime when embedded
-    // compileOnly("io.flutter:flutter_embedding_debug:...")
+    compileOnly("io.flutter:flutter_embedding_debug:1.0.0-83675ed27633283e7fc296c8bca22e841224c096")
 
     // Kotlin coroutines for async pipeline coordination
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3")

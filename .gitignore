@@ -90,4 +90,5 @@ coverage/
 .nyc_output/
 _ssl_disabled/
 unwanted/
+CardboardXR/
 

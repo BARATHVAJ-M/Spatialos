@@ -26,3 +26,5 @@ dependencyResolutionManagement {
 
 rootProject.name = "SpatialOS-Engine"
 include(":engine")
+include(":app")
+

@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpatialOS — IEEE Technical Whitepaper Master Template</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 18mm 14mm 18mm 14mm;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 9.5pt;
+      line-height: 1.38;
+      color: #000000;
+      background: #e5e7eb;
+      margin: 0;
+      padding: 20px 0;
+    }
+
+    .page-sheet {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto 18px auto;
+      background: #ffffff;
+      padding: 18mm 14mm;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    /* Full-width IEEE header */
+    .paper-header {
+      text-align: center;
+      border-bottom: 1.5px solid #000000;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+
+    .doc-badge {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 7.5pt;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #111827;
+      margin-bottom: 6px;
+    }
+
+    h1.paper-title {
+      font-size: 18pt;
+      font-weight: 700;
+      line-height: 1.2;
+      margin: 0 0 8px 0;
+      color: #000000;
+    }
+
+    .authors-slot, .meta-slot {
+      font-size: 9pt;
+      color: #1f2937;
+      margin: 3px 0;
+    }
+
+    .abstract-box {
+      text-align: left;
+      background: #ffffff;
+      border-top: 1px solid #000000;
+      border-bottom: 1px solid #000000;
+      padding: 8px 4px;
+      margin: 10px 0 6px 0;
+      font-size: 8.8pt;
+    }
+
+    .abstract-box strong {
+      font-style: italic;
+    }
+
+    /* Two-column IEEE body */
+    .two-col {
+      column-count: 2;
+      column-gap: 6mm;
+      text-align: justify;
+    }
+
+    .span-full {
+      column-span: all;
+      margin: 10px 0;
+    }
+
+    h2.sec-heading {
+      font-size: 10.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      text-align: center;
+      letter-spacing: 0.04em;
+      border-bottom: 0.75px solid #000000;
+      padding-bottom: 2px;
+      margin: 12px 0 6px 0;
+      break-after: avoid;
+      color: #000000;
+    }
+
+    h3.sub-heading {
+      font-size: 9.5pt;
+      font-weight: 700;
+      font-style: italic;
+      margin: 8px 0 3px 0;
+      break-after: avoid;
+      color: #000000;
+    }
+
+    .slot-list {
+      margin: 2px 0 6px 0;
+      padding-left: 14px;
+      font-size: 8.5pt;
+      color: #111827;
+    }
+
+    .slot-list li {
+      margin-bottom: 2px;
+    }
+
+    .diagram-slot {
+      border: 1px dashed #374151;
+      background: #fafafa;
+      padding: 8px;
+      margin: 7px 0 10px 0;
+      text-align: center;
+      break-inside: avoid;
+    }
+
+    .diagram-figure {
+      border: 1px solid #000000;
+      background: #ffffff;
+      padding: 8px;
+      margin: 10px 0 12px 0;
+      text-align: center;
+      break-inside: avoid;
+    }
+
+    .diagram-figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .diagram-slot .slot-tag {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 7.5pt;
+      font-weight: 700;
+      color: #111827;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .diagram-caption {
+      font-size: 8.2pt;
+      color: #000000;
+      margin-top: 6px;
+      text-align: center;
+    }
+
+    .table-slot {
+      border-top: 1.5px solid #000000;
+      border-bottom: 1.5px solid #000000;
+      background: #ffffff;
+      padding: 6px 8px;
+      margin: 8px 0;
+      break-inside: avoid;
+    }
+
+    .table-caption {
+      font-size: 8pt;
+      font-weight: 700;
+      text-align: center;
+      text-transform: uppercase;
+      color: #000000;
+      margin-bottom: 4px;
+    }
+
+    .table-placeholder {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 7.5pt;
+      color: #374151;
+      text-align: center;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .page-sheet {
+        box-shadow: none;
+        margin: 0;
+        width: auto;
+        min-height: auto;
+        padding: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-sheet">
+    <!-- Full-Width Header -->
+    <div class="paper-header">
+      <div class="doc-badge">IEEE Two-Column Systems Format • Revision 2.1 Architecture Figures Embedded (Black &amp; White Print Edition)</div>
+      <h1 class="paper-title">SpatialOS: A Proposed Modular Operating System Architecture for Spatial Computing and Mixed-Reality Applications</h1>
+      <div class="authors-slot">[Author Names &amp; Institutional / Organization Affiliations]</div>
+      <div class="meta-slot">[Target Hardware: Dedicated Spatial Headset Goggles (AR/MR/VR/XR) | Coordinate Standard: Right-Handed Metric (+X, +Y, -Z)]</div>
+
+      <div class="abstract-box">
+        <strong>Abstract—</strong>[150–250 word slot: (1) Problem with legacy flat OSes on spatial headsets, (2) 12-subsystem / 4-plane SpatialOS design, (3) 4-tier memory &amp; AI repair workflow, (4) Latency, safety, and privacy guarantees.]
+        <br /><strong><em>Index Terms—</em></strong>[Spatial Computing OS, Spatial Headset Goggles, Environment-to-XR, Multimodal Fusion, Contextual AI, Multi-Tier Memory, Safety Interlocks]
+      </div>
+    </div>
+
+    <!-- Two-Column IEEE Body -->
+    <div class="two-col">
+
+      <h2 class="sec-heading">I. Introduction &amp; Problem Foundation</h2>
+      <h3 class="sub-heading">A. Project Overview &amp; Industry Context</h3>
+      <ul class="slot-list">
+        <li>[Slot: Spatial Computing + AI + Real World convergence across AR/MR/VR/XR]</li>
+      </ul>
+      <h3 class="sub-heading">B. Related Work, Research Gap &amp; Design Requirements</h3>
+      <ul class="slot-list">
+        <li>[Slot: Related Work — Android/AOSP, visionOS, Horizon OS, Monolithic XR Apps &amp; OpenXR]</li>
+        <li>[Slot: Research Gap — Motion-to-photon determinism vs. general-purpose schedulers]</li>
+        <li>[Slot: Lack of metric anchors, causal topology &amp; safety-gated contextual AI]</li>
+        <li>[Slot: Design Requirements — Optional-sensor portability, air-gapped &amp; industrial safety]</li>
+      </ul>
+      <h3 class="sub-heading">C. Vision, Objectives &amp; Scope Boundaries</h3>
+      <ul class="slot-list">
+        <li>[Slot: Core goals &amp; strict headset-first / generic-hardware boundaries]</li>
+      </ul>
+      <h3 class="sub-heading">D. Core Design Principles &amp; Contributions</h3>
+      <ul class="slot-list">
+        <li>[Slot: 6 foundational principles + bulleted whitepaper contributions]</li>
+      </ul>
+      <div class="diagram-slot">
+        <div class="slot-tag">[Mermaid C4 Level 1 Context Diagram Placeholder]</div>
+        <div class="diagram-caption"><strong>Fig. 1.</strong> High-Level System Context: SpatialOS Headset Goggles, Physical Equipment, Operators, and Facility Twins.</div>
+      </div>
+
+      <h2 class="sec-heading">II. Theoretical Foundations &amp; Core Models</h2>
+      <h3 class="sub-heading">A. Execution Planes &amp; Six Timing Metrics</h3>
+      <div class="table-slot">
+        <div class="table-caption">TABLE I. SpatialOS Execution Planes &amp; Target Latency Budgets</div>
+        <div class="table-placeholder">[Plane A (6 Separated Rates) | Plane A/B | Split Plane B (Fast vs Async) | Illustrative Plane C | Governance]</div>
+      </div>
+      <ul class="slot-list">
+        <li>[Slot: Plane A, Plane A/B Boundary, Plane B, Plane C, Cross-Cutting Governance]</li>
+      </ul>
+
+      <h3 class="sub-heading">B. Canonical 5-Level Coordinate Hierarchy</h3>
+      <ul class="slot-list">
+        <li>[Slot: SensorFrame -&gt; HeadsetBodyFrame -&gt; LocalOdometryFrame -&gt; PersistentAnchorFrame -&gt; FacilityWorldFrame]</li>
+      </ul>
+      <div class="diagram-slot">
+        <div class="slot-tag">[Mermaid Coordinate Transform Hierarchy Diagram Placeholder]</div>
+        <div class="diagram-caption"><strong>Fig. 2.</strong> Five-Level Metric Coordinate Frame Hierarchy &amp; Drift Compensation Flow.</div>
+      </div>
+
+      <h3 class="sub-heading">C. Core Data Primitives &amp; Threat Model</h3>
+      <div class="table-slot">
+        <div class="table-caption">TABLE II. Canonical Spatial Entity Schema &amp; Topology</div>
+        <div class="table-placeholder">[Primitives: World, Entity, Anchor, Relationship, Context]</div>
+      </div>
+      <ul class="slot-list">
+        <li>[Slot: Formal safety invariants &amp; adversarial OCR threat boundaries]</li>
+      </ul>
+
+      <h2 class="sec-heading">III. System Architecture &amp; Hardware Layer</h2>
+      <h3 class="sub-heading">A. Macro 12-Subsystem Architecture, System Core &amp; Base OS</h3>
+      <div class="diagram-figure span-full">
+        <img src="./diagrams/Fig_01_SpatialOS_Layered_OS_Architecture_IEEE_BW.svg" alt="Fig. 3 SpatialOS Layered OS Architecture (IEEE B&W)" />
+        <div class="diagram-caption"><strong>Fig. 3.</strong> Complete 12-Subsystem Layered Operating System Architecture of SpatialOS (Revision 2.1), including System Core &amp; Resource Management, DAL Capability Profiles, and Inherited Base OS Foundation.</div>
+      </div>
+      <div class="table-slot span-full">
+        <div class="table-caption">TABLE III. Authoritative 12-Subsystem &amp; 60-Module Ownership Matrix</div>
+        <div class="table-placeholder">[Rows: Subsystems 01–12 | Columns: Plane | Coordinate Scope | Modules 1–5 | Authoritative Boundary]</div>
+      </div>
+
+      <h3 class="sub-heading">B. Generic Headset Hardware &amp; Sensor Abstraction</h3>
+      <div class="table-slot">
+        <div class="table-caption">TABLE IV. Generic Headset Hardware Lexicon &amp; Consumers</div>
+        <div class="table-placeholder">[18 Generic Sensor, Display, Acoustic, Biometric, Compute &amp; Privacy Components]</div>
+      </div>
+      <div class="diagram-slot">
+        <div class="slot-tag">[Mermaid Hardware-to-DAL Topology Diagram Placeholder]</div>
+        <div class="diagram-caption"><strong>Fig. 4.</strong> Generic Headset Sensor-to-Compute Topology &amp; Master Clock Synchronization.</div>
+      </div>
+
+      <h2 class="sec-heading">IV. Core Subsystem Design (01–12)</h2>
+      <ul class="slot-list">
+        <li><em>Each subsection A–L documents: Why, What, How Top-to-Bottom, 5 Modules, Connections, Generic Hardware, and a dedicated Mermaid Diagram.</em></li>
+      </ul>
+
+      <h3 class="sub-heading">A. Subsystem 01 — SpatialOS Experience Layer</h3>
+      <div class="diagram-slot"><div class="slot-tag">[Mermaid Diagram]</div><div class="diagram-caption"><strong>Fig. 5.</strong> Experience Layer Mode Arbitration &amp; Workspace Compositor.</div></div>
+
+      <h3 class="sub-heading">B. Subsystem 02 — Application &amp; Interaction Framework</h3>
+      <div class="diagram-slot"><div class="slot-tag">[Mermaid Diagram]</div><div class="diagram-caption"><strong>Fig. 6.</strong> Multimodal Input Fusion &amp; App Lifecycle Architecture.</div></div>
+
+      <h3 class="sub-heading">C. Subsystem 03 — Spatial Runtime</h3>
+      <div class="diagram-slot"><div class="slot-tag">[Mermaid Diagram]</div><div class="diagram-caption"><strong>Fig. 7.</strong> Dual-Loop Odometry Prediction &amp; Anchor Relocalization.</div></div>
+
+      <h3 class="sub-heading">D. Subsystem 04 — World Model (Spatial Database)</h3>
+      <div class="diagram-slot"><div class="slot-tag">[Mermaid Diagram]</div><div class="diagram-caption"><strong>Fig. 8.</strong> Semantic Entity Graph, CAD Twin Registry &amp; Mesh Paging.</div></div>
+
+      <h3 class="sub-heading">E. Subsystem 05 — Rendering Engine</h3>
+      <div class="diagram-slot"><div class="slot-tag">[Mermaid Diagram]</div><div class="diagram-caption"><strong>Fig. 9.</strong> Stereoscopic Frame Pacing, Occlusion &amp; Continuum Blending.</div></div>
+
+      <h3 class="sub-heading">F. Subsystem 06 — Perception Engine</h3>
+      <div class="diagram-slot"><div class="slot-tag">[Mermaid Diagram]</div><div class="diagram-caption"><strong>Fig. 10.</strong> Enclave Perception, Meshing &amp; Sub-Part Pose Estimation.</div></div>
+
+      <h3 class="sub-heading">G. Subsystem 07 — AI Context Engine</h3>
+      <div class="diagram-slot"><div class="slot-tag">[Mermaid Diagram]</div><div class="diagram-caption"><strong>Fig. 11.</strong> Trust-Partitioned Context Assembly &amp; Safety-Gated Reasoning.</div></div>
+
+      <h3 class="sub-heading">H. Subsystem 08 — Information &amp; Knowledge System</h3>
+      <div class="diagram-slot"><div class="slot-tag">[Mermaid Diagram]</div><div class="diagram-caption"><strong>Fig. 12.</strong> Document Ingestion, Spatial Markup &amp; Revision Retrieval.</div></div>
+
+      <h3 class="sub-heading">I. Subsystem 09 — Platform Services</h3>
+      <div class="diagram-slot"><div class="slot-tag">[Mermaid Diagram]</div><div class="diagram-caption"><strong>Fig. 13.</strong> QoS Capability Broker, WAL Persistence &amp; Sync State Machine.</div></div>
+
+      <h3 class="sub-heading">J. Subsystem 10 — Device Abstraction Layer</h3>
+      <div class="diagram-slot"><div class="slot-tag">[Mermaid Diagram]</div><div class="diagram-caption"><strong>Fig. 14.</strong> Master-Clocked Driver Host, Watchdog &amp; Power Governor.</div></div>
+
+      <h3 class="sub-heading">K. Subsystem 11 — Security, Privacy &amp; Safety</h3>
+      <div class="diagram-slot"><div class="slot-tag">[Mermaid Diagram]</div><div class="diagram-caption"><strong>Fig. 15.</strong> Enclave Isolation, Privacy Redaction &amp; Lockout Interlocks.</div></div>
+
+      <h3 class="sub-heading">L. Subsystem 12 — Developer Ecosystem</h3>
+      <div class="diagram-slot"><div class="slot-tag">[Mermaid Diagram]</div><div class="diagram-caption"><strong>Fig. 16.</strong> Authoring Toolchain, 6DoF Simulator &amp; Certification Flow.</div></div>
+
+      <h2 class="sec-heading">V. Communication, Pipelines &amp; Memory</h2>
+      <h3 class="sub-heading">A. Internal Communication &amp; Data Contracts</h3>
+      <div class="table-slot">
+        <div class="table-caption">TABLE V. Cross-Subsystem Data-Contract &amp; Backpressure Matrix</div>
+        <div class="table-placeholder">[Lock-Free Rings vs. Brokered QoS Lanes]</div>
+      </div>
+
+      <h3 class="sub-heading">B. Core End-to-End Runtime Pipelines</h3>
+      <ul class="slot-list">
+        <li>[Slot: Perception-to-Photon | Environment-to-XR Reconstruction | App Interaction Loop]</li>
+      </ul>
+      <div class="diagram-figure span-full">
+        <img src="./diagrams/Fig_02_Hardware_to_Photon_Pipeline_IEEE_BW.svg" alt="Fig. 17 SpatialOS Hardware-to-Photon Pipeline (IEEE B&W)" />
+        <div class="diagram-caption"><strong>Fig. 17.</strong> Multi-Plane Hardware-to-Photon and Environment-to-XR Pipeline separating six timing frequencies and split fast/async Plane B processing.</div>
+      </div>
+
+      <h3 class="sub-heading">C. Four-Tier Memory &amp; Air-Gapped Persistence</h3>
+      <div class="table-slot">
+        <div class="table-caption">TABLE VI. Four-Tier Spatial Memory Hierarchy &amp; Recovery</div>
+        <div class="table-placeholder">[Tier-1 Episodic | Tier-2 World Graph | Tier-3 Procedural WAL + Dual-Slot Commit | Tier-4 Knowledge Vault]</div>
+      </div>
+      <div class="diagram-figure span-full">
+        <img src="./diagrams/Fig_03_Coordinate_Math_and_4Tier_Memory_IEEE_BW.svg" alt="Fig. 18 Coordinate Math and 4-Tier Memory (IEEE B&W)" />
+        <div class="diagram-caption"><strong>Fig. 18.</strong> Five-Level Column-Vector Transform Chain ({}^{W}T_{S}), Single-Owner Four-Tier Memory Provenance, Separated WAL + Dual-Slot Commit, and Safety Conflict Blocking.</div>
+      </div>
+
+      <h2 class="sec-heading">VI. AI Inspection &amp; Guided Repair Flow</h2>
+      <h3 class="sub-heading">A. Scanning &amp; Sub-Part Digital Twin Alignment</h3>
+      <h3 class="sub-heading">B. Document Ingestion &amp; Spatial Markup</h3>
+      <h3 class="sub-heading">C. Safety-Gated Step-by-Step Repair Execution</h3>
+      <div class="diagram-figure span-full">
+        <img src="./diagrams/Fig_04_Industrial_Inspection_Repair_Sequence_IEEE_BW.svg" alt="Fig. 19 Industrial Equipment Repair Sequence (IEEE B&W)" />
+        <div class="diagram-caption"><strong>Fig. 19.</strong> End-to-End Complex Equipment Inspection &amp; Repair Sequence with Read-Only PLC/SCADA Freshness, SOP Revision Blocking, AI Suggestion Separation, and Independent Isolation Verification.</div>
+      </div>
+
+      <h2 class="sec-heading">VII. Security, Privacy &amp; Safety Governance</h2>
+      <h3 class="sub-heading">A. Hardware Enclaves &amp; Spatial Privacy Zones</h3>
+      <h3 class="sub-heading">B. Physical Safety Interlocks &amp; Fail-Open Optics</h3>
+      <h3 class="sub-heading">C. Cryptographic Audit Chains</h3>
+      <div class="table-slot">
+        <div class="table-caption">TABLE VII. Threat Vectors, Safety Hazards &amp; Mitigations</div>
+        <div class="table-placeholder">[Security, Privacy, Perceptual Aliasing &amp; Prompt-Injection Controls]</div>
+      </div>
+
+      <h2 class="sec-heading">VIII. Performance Targets &amp; Validation Plan</h2>
+      <h3 class="sub-heading">A. QoS Latency, Frame-Pacing &amp; Thermal Budgets</h3>
+      <div class="table-slot">
+        <div class="table-caption">TABLE VIII. Target Latency, Frame Rate &amp; Thermal Budgets</div>
+        <div class="table-placeholder">[Plane A, Plane B, Plane C &amp; Battery/Thermal Constraints]</div>
+      </div>
+      <h3 class="sub-heading">B. Repository-Inspected Status, Dependencies &amp; Benchmarks</h3>
+      <div class="diagram-figure span-full">
+        <img src="./diagrams/Fig_05_Dependency_DAG_and_Repo_Status_IEEE_BW.svg" alt="Fig. 20 Acyclic Dependency Architecture and Repo Status (IEEE B&W)" />
+        <div class="diagram-caption"><strong>Fig. 20.</strong> Acyclic Module Dependency Graph isolating Plane A from AI reasoning, resolving World/Knowledge cycles, and recording static repository-inspected status (runtime benchmarking pending where noted).</div>
+      </div>
+
+      <h2 class="sec-heading">IX. Implementation Roadmap &amp; Deployment</h2>
+      <h3 class="sub-heading">A. Phased Engineering Build Strategy</h3>
+      <div class="table-slot">
+        <div class="table-caption">TABLE IX. SpatialOS Phased Roadmap &amp; Verification Gates</div>
+        <div class="table-placeholder">[Phases 1–6 Integration Milestones]</div>
+      </div>
+      <h3 class="sub-heading">B. Packaging &amp; Air-Gapped Facility Provisioning</h3>
+
+      <h2 class="sec-heading">X. Limitations, Related Work &amp; Future Scope</h2>
+      <h3 class="sub-heading">A. Architectural Trade-Offs &amp; Technical Challenges</h3>
+      <h3 class="sub-heading">B. Positioning vs. Legacy OSes &amp; Monolithic AR</h3>
+      <div class="table-slot">
+        <div class="table-caption">TABLE X. Comparative Matrix: Legacy Platforms vs. SpatialOS</div>
+        <div class="table-placeholder">[Architectural Comparison Across Coordination, Memory, AI &amp; Safety]</div>
+      </div>
+      <h3 class="sub-heading">C. Open Research Directions</h3>
+
+      <h2 class="sec-heading">XI. Conclusion</h2>
+      <ul class="slot-list">
+        <li>[Slot: Synthesis of SpatialOS architectural impact]</li>
+      </ul>
+
+      <h2 class="sec-heading">Appendices &amp; References</h2>
+      <ul class="slot-list">
+        <li>[Appendix A: Consolidated Glossary of Generic SpatialOS Terms]</li>
+        <li>[Appendix B: Cross-Reference Map to 12 Subsystem Folders (`01`–`12`)]</li>
+        <li>[References: IEEE Numbered Citations [1]–[N]]</li>
+      </ul>
+
+    </div>
+  </div>
+
+</body>
+</html>

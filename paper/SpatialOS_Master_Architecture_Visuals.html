@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="ieee-bw">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SpatialOS — IEEE Black &amp; White Architecture Figures Studio (Revision 2.1)</title>
+<style>
+  :root {
+    --bg: #e5e7eb;
+    --surface: #ffffff;
+    --surface-2: #f9fafb;
+    --border: #111827;
+    --border-soft: #d1d5db;
+    --text: #000000;
+    --muted: #374151;
+    --accent: #000000;
+    --accent-soft: #f3f4f6;
+    --shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+  }
+  [data-theme="dark"] {
+    --bg: #020617;
+    --surface: #0f172a;
+    --surface-2: #1e293b;
+    --border: #475569;
+    --border-soft: #334155;
+    --text: #f8fafc;
+    --muted: #cbd5e1;
+    --accent: #38bdf8;
+    --accent-soft: #0c4a6e;
+    --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Times New Roman", Times, Georgia, serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.4;
+  }
+  header.topbar {
+    font-family: "Segoe UI", Arial, sans-serif;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--surface);
+    border-bottom: 1.5px solid var(--border);
+    padding: 10px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand h1 { margin: 0; font-size: 15px; font-weight: 700; }
+  .brand p { margin: 2px 0 0; font-size: 11.5px; color: var(--muted); }
+  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .btn-group {
+    display: inline-flex;
+    background: var(--surface-2);
+    border: 1px solid var(--border-soft);
+    border-radius: 6px;
+    padding: 2px;
+    gap: 2px;
+  }
+  button {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 11.5px;
+    font-weight: 600;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text);
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  button:hover { background: var(--accent-soft); }
+  button.active { background: var(--accent); color: #ffffff; }
+  button.outline { border-color: var(--border-soft); background: var(--surface); }
+
+  main {
+    max-width: 1460px;
+    margin: 22px auto 60px;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .diagram-card {
+    background: var(--surface);
+    border: 1px solid var(--border-soft);
+    border-radius: 6px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .card-head {
+    font-family: "Segoe UI", Arial, sans-serif;
+    padding: 12px 18px;
+    border-bottom: 1px solid var(--border-soft);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--surface-2);
+  }
+  .card-head h2 { margin: 0; font-size: 14px; font-weight: 700; }
+  .card-head .sub { margin: 2px 0 0; font-size: 11.5px; color: var(--muted); }
+  .badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 4px;
+    margin-left: 6px;
+    vertical-align: middle;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+  }
+  .svg-stage {
+    padding: 18px 20px 10px;
+    overflow-x: auto;
+    background: var(--surface);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .svg-stage svg {
+    width: 100%;
+    max-width: 1380px;
+    height: auto;
+    display: block;
+    transition: transform 0.2s ease;
+    transform-origin: top center;
+  }
+  .ieee-caption {
+    font-family: "Times New Roman", Times, Georgia, serif;
+    font-size: 11.5pt;
+    color: var(--text);
+    text-align: center;
+    margin: 10px 16px 8px;
+    max-width: 1180px;
+  }
+  .clickable-sub { cursor: pointer; }
+  .clickable-sub:hover rect:first-of-type { stroke-width: 2.6; }
+
+  .inspector-drawer {
+    font-family: "Segoe UI", Arial, sans-serif;
+    border-top: 1px solid var(--border-soft);
+    background: var(--surface-2);
+    padding: 12px 20px;
+  }
+  .inspector-title { font-size: 12.5px; font-weight: 700; }
+  .inspector-modules { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .mod-pill {
+    font-size: 11px;
+    background: var(--surface);
+    border: 1px solid var(--border-soft);
+    border-radius: 4px;
+    padding: 3px 9px;
+    color: var(--text);
+  }
+
+  /* Optional Color Studio Override */
+  [data-theme="color"] svg .bw-bar-a { fill: #dc2626 !important; }
+  [data-theme="color"] svg .bw-bar-b { fill: #0284c7 !important; }
+  [data-theme="color"] svg .bw-bar-c { fill: #7c3aed !important; }
+  [data-theme="color"] svg .bw-hdr-01 { fill: #0c4a6e !important; }
+  [data-theme="color"] svg .bw-hdr-02 { fill: #115e59 !important; }
+  [data-theme="color"] svg .bw-hdr-sys { fill: #7c2d12 !important; }
+  [data-theme="color"] svg .bw-hdr-gov { fill: #059669 !important; }
+  [data-theme="color"] svg .bw-plane-a { fill: #fef2f2 !important; stroke: #dc2626 !important; }
+  [data-theme="color"] svg .bw-plane-b { fill: #f0f9ff !important; stroke: #0284c7 !important; }
+  [data-theme="color"] svg .bw-plane-c { fill: #f5f3ff !important; stroke: #7c3aed !important; }
+  [data-theme="color"] svg .bw-plane-gov { fill: #ecfdf5 !important; stroke: #059669 !important; }
+
+  /* Optional Dark Studio Override */
+  [data-theme="dark"] svg .svg-canvas-bg { fill: #0b1120 !important; }
+  [data-theme="dark"] svg .svg-panel { fill: #111827 !important; stroke: #475569 !important; }
+  [data-theme="dark"] svg .svg-subbox { fill: #1e293b !important; stroke: #64748b !important; }
+  [data-theme="dark"] svg .svg-title { fill: #f8fafc !important; }
+  [data-theme="dark"] svg .svg-text { fill: #e2e8f0 !important; }
+  [data-theme="dark"] svg .svg-muted { fill: #94a3b8 !important; }
+
+  .dimmed { opacity: 0.18 !important; transition: opacity 0.2s ease; }
+
+  @media print {
+    @page { size: landscape; margin: 10mm; }
+    header.topbar, .card-head, .card-actions, .inspector-drawer { display: none !important; }
+    body { background: #ffffff !important; }
+    main { margin: 0; padding: 0; gap: 0; }
+    .diagram-card { box-shadow: none; border: none; page-break-after: always; break-inside: avoid; }
+    .svg-stage { padding: 4px; }
+    .svg-stage svg { max-width: 100%; max-height: 86vh; }
+    .ieee-caption { font-size: 9.5pt; margin-top: 6px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <h1>SpatialOS — IEEE Black &amp; White Architecture Figures Studio (Revision 2.1)</h1>
+    <p>Publication-Grade Monochrome Vector SVGs · Pattern-Differentiated Planes · Ready for IEEE Two-Column Paper &amp; High-DPI Export</p>
+  </div>
+  <div class="controls">
+    <div class="btn-group" id="planeFilter">
+      <button class="active" onclick="filterPlane('all', this)">All Planes</button>
+      <button onclick="filterPlane('plane-a', this)">Plane A</button>
+      <button onclick="filterPlane('plane-ab', this)">Plane A/B</button>
+      <button onclick="filterPlane('plane-b', this)">Plane B</button>
+      <button onclick="filterPlane('plane-c', this)">Plane C</button>
+      <button onclick="filterPlane('gov', this)">Governance</button>
+    </div>
+    <div class="btn-group" id="themeGroup">
+      <button class="active" onclick="setTheme('ieee-bw', this)">IEEE B&amp;W (Print)</button>
+      <button onclick="setTheme('color', this)">Color Accent</button>
+      <button onclick="setTheme('dark', this)">Dark Studio</button>
+    </div>
+    <div class="btn-group" id="zoomGroup">
+      <button onclick="setZoom(0.85, this)">85%</button>
+      <button class="active" onclick="setZoom(1, this)">100%</button>
+      <button onclick="setZoom(1.2, this)">120%</button>
+    </div>
+    <button class="outline" onclick="window.print()">Print / Save IEEE PDF</button>
+  </div>
+</header>
+
+<main>
+
+  <!-- ===================================================================== -->
+  <!-- FIG 1: MASTER LAYERED OS ARCHITECTURE (IEEE B&W PAPER EDITION)        -->
+  <!-- ===================================================================== -->
+  <section class="diagram-card">
+    <div class="card-head">
+      <div>
+        <h2>Fig. 1 — SpatialOS Layered Operating System Architecture <span class="badge">IEEE B&amp;W · PAPER EDITION</span></h2>
+        <div class="sub">Vector monochrome hierarchy with solid/dashed/tonal IEEE coding across Apps, 12 Subsystems, System Core, DAL, and Inherited Base OS.</div>
+      </div>
+      <div class="card-actions">
+        <button class="outline" onclick="exportSVG('svg-paper-1', 'Fig_01_SpatialOS_Layered_OS_Architecture_IEEE_BW.svg')">Export SVG</button>
+        <button class="outline" onclick="exportPNG('svg-paper-1', 'Fig_01_SpatialOS_Layered_OS_Architecture_IEEE_BW.png')">Export PNG (3x)</button>
+      </div>
+    </div>
+    <div class="svg-stage">
+      <svg id="svg-paper-1" viewBox="0 0 1360 980" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">
+        <defs>
+          <marker id="bw-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
+          </marker>
+        </defs>
+
+        <rect class="svg-canvas-bg" x="0" y="0" width="1360" height="980" fill="#ffffff"/>
+
+        <text class="svg-title" x="36" y="34" font-size="19" font-weight="700" fill="#000000">SpatialOS (Rev. 2.1) — Common Operating System Architecture for Spatial Headsets</text>
+        <text class="svg-muted" x="36" y="55" font-size="12" fill="#333333">Initially Android/AOSP-Compatible Platform Layer &#8594; Evolving Dedicated XR OS  |  12 Canonical Subsystems + Explicit Resource Core</text>
+
+        <!-- TOP TIER: APPS & CONNECTORS -->
+        <g>
+          <rect class="svg-panel" x="36" y="76" width="1020" height="82" rx="6" fill="#fafafa" stroke="#000000" stroke-width="1.5" stroke-dasharray="6,3"/>
+          <text class="svg-title" x="54" y="99" font-size="11.5" font-weight="700" fill="#000000" letter-spacing="0.03em">APPLICATIONS &amp; DOMAIN CONNECTORS BUILT ON TOP OF SPATIALOS</text>
+          <rect class="svg-subbox" x="54" y="111" width="232" height="36" rx="4" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+          <text class="svg-title" x="170" y="133" font-size="11.5" font-weight="700" fill="#000000" text-anchor="middle">Spatial Workspaces &amp; UI</text>
+          <rect class="svg-subbox" x="304" y="111" width="244" height="36" rx="4" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+          <text class="svg-title" x="426" y="133" font-size="11.5" font-weight="700" fill="#000000" text-anchor="middle">AI Equipment Inspection &amp; Repair</text>
+          <rect class="svg-subbox" x="566" y="111" width="232" height="36" rx="4" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+          <text class="svg-title" x="682" y="133" font-size="11.5" font-weight="700" fill="#000000" text-anchor="middle">3D CAD, Training &amp; Simulation</text>
+          <rect class="svg-subbox" x="816" y="111" width="222" height="36" rx="4" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+          <text class="svg-title" x="927" y="133" font-size="11.5" font-weight="700" fill="#000000" text-anchor="middle">SCADA / PLC / ERP Connectors</text>
+        </g>
+
+        <line x1="546" y1="158" x2="546" y2="178" stroke="#000000" stroke-width="1.8" marker-end="url(#bw-arr)"/>
+
+        <!-- 01 -->
+        <g class="clickable-sub plane-node plane-b" onclick="inspectSub('01')">
+          <rect class="bw-hdr-01" x="36" y="180" width="1020" height="64" rx="6" fill="#18181b" stroke="#000000" stroke-width="1.6"/>
+          <text x="546" y="207" font-size="14.5" font-weight="700" fill="#ffffff" text-anchor="middle">01. SpatialOS Experience Layer</text>
+          <text x="546" y="229" font-size="11.5" fill="#e5e7eb" text-anchor="middle">Spatial Home  &#8226;  AR / MR / VR Continuum  &#8226;  2D/3D Panels  &#8226;  Approved SOP vs. AI Suggestion Badges</text>
+        </g>
+
+        <line x1="546" y1="244" x2="546" y2="262" stroke="#000000" stroke-width="1.8" marker-end="url(#bw-arr)"/>
+
+        <!-- 02 -->
+        <g class="clickable-sub plane-node plane-b" onclick="inspectSub('02')">
+          <rect class="bw-hdr-02" x="36" y="264" width="1020" height="64" rx="6" fill="#3f3f46" stroke="#000000" stroke-width="1.6"/>
+          <text x="546" y="291" font-size="14.5" font-weight="700" fill="#ffffff" text-anchor="middle">02. Application &amp; Interaction Framework</text>
+          <text x="546" y="313" font-size="11.5" fill="#f3f4f6" text-anchor="middle">Sandboxed App Lifecycle  &#8226;  Spatial UI Toolkit  &#8226;  Gaze + Hand + Voice + Haptic Fusion  &#8226;  Intent Broker</text>
+        </g>
+
+        <line x1="546" y1="328" x2="546" y2="346" stroke="#000000" stroke-width="1.8" marker-end="url(#bw-arr)"/>
+
+        <!-- 03 - 08 CORE ENGINES -->
+        <rect class="svg-panel" x="36" y="348" width="1020" height="250" rx="8" fill="#f4f4f5" stroke="#000000" stroke-width="1.6"/>
+        <text class="svg-title" x="56" y="371" font-size="11" font-weight="700" fill="#000000" letter-spacing="0.04em">SPATIALOS CORE ENGINES (03–08  |  SINGLE AUTHORITATIVE DATA OWNERSHIP)</text>
+
+        <g class="clickable-sub plane-node plane-a" onclick="inspectSub('03')">
+          <rect class="svg-subbox bw-plane-a" x="56" y="384" width="480" height="60" rx="4" fill="#ffffff" stroke="#000000" stroke-width="2.2"/>
+          <rect class="bw-bar-a" x="56" y="384" width="9" height="60" fill="#000000"/>
+          <text class="svg-title" x="80" y="408" font-size="13.5" font-weight="700" fill="#000000">03. Spatial Runtime [Critical / Plane A+B]</text>
+          <text class="svg-muted" x="80" y="428" font-size="11" fill="#333333">6DoF Tracking  &#8226;  Column-Vector W_T_S  &#8226;  Anchors &amp; Slew</text>
+        </g>
+
+        <g class="clickable-sub plane-node plane-b" onclick="inspectSub('04')">
+          <rect class="svg-subbox bw-plane-b" x="556" y="384" width="480" height="60" rx="4" fill="#ffffff" stroke="#000000" stroke-width="1.4"/>
+          <rect class="bw-bar-b" x="556" y="384" width="9" height="60" fill="#52525b"/>
+          <text class="svg-title" x="580" y="408" font-size="13.5" font-weight="700" fill="#000000">04. World Model (Owns Spatial Truth)</text>
+          <text class="svg-muted" x="580" y="428" font-size="11" fill="#333333">Entity Graph  &#8226;  Multi-LOD Mesh  &#8226;  CAD Twins &amp; Causal Topology</text>
+        </g>
+
+        <g class="clickable-sub plane-node plane-a" onclick="inspectSub('05')">
+          <rect class="svg-subbox bw-plane-a" x="56" y="456" width="480" height="60" rx="4" fill="#ffffff" stroke="#000000" stroke-width="2.2"/>
+          <rect class="bw-bar-a" x="56" y="456" width="9" height="60" fill="#000000"/>
+          <text class="svg-title" x="80" y="480" font-size="13.5" font-weight="700" fill="#000000">05. Rendering Engine [Critical / Plane A]</text>
+          <text class="svg-muted" x="80" y="500" font-size="11" fill="#333333">Stereo Scanout (&lt;11–16 ms Design Target)  &#8226;  Occlusion  &#8226;  UI</text>
+        </g>
+
+        <g class="clickable-sub plane-node plane-b" onclick="inspectSub('06')">
+          <rect class="svg-subbox bw-plane-b" x="556" y="456" width="480" height="60" rx="4" fill="#ffffff" stroke="#000000" stroke-width="1.4"/>
+          <rect class="bw-bar-b" x="556" y="456" width="9" height="60" fill="#52525b"/>
+          <text class="svg-title" x="580" y="480" font-size="13.5" font-weight="700" fill="#000000">06. Perception Engine (5 Split Services)</text>
+          <text class="svg-muted" x="580" y="500" font-size="11" fill="#333333">Depth  &#8226;  Scene Mesh  &#8226;  6DoF Parts  &#8226;  Hand/Gaze  &#8226;  OCR/Gauge</text>
+        </g>
+
+        <g class="clickable-sub plane-node plane-c" onclick="inspectSub('07')">
+          <rect class="svg-subbox bw-plane-c" x="56" y="528" width="480" height="60" rx="4" fill="#ffffff" stroke="#333333" stroke-width="1.3" stroke-dasharray="5,3"/>
+          <rect class="bw-bar-c" x="56" y="528" width="9" height="60" fill="#a1a1aa"/>
+          <text class="svg-title" x="80" y="552" font-size="13.5" font-weight="700" fill="#000000">07. AI Context Engine [Async Plane C]</text>
+          <text class="svg-muted" x="80" y="572" font-size="11" fill="#333333">Trust-Partitioned Context  &#8226;  4-Tier Memory  &#8226;  Repair Planner</text>
+        </g>
+
+        <g class="clickable-sub plane-node plane-c" onclick="inspectSub('08')">
+          <rect class="svg-subbox bw-plane-c" x="556" y="528" width="480" height="60" rx="4" fill="#ffffff" stroke="#333333" stroke-width="1.3" stroke-dasharray="5,3"/>
+          <rect class="bw-bar-c" x="556" y="528" width="9" height="60" fill="#a1a1aa"/>
+          <text class="svg-title" x="580" y="552" font-size="13.5" font-weight="700" fill="#000000">08. Information &amp; Knowledge (Owns SOPs)</text>
+          <text class="svg-muted" x="580" y="572" font-size="11" fill="#333333">Asset Registry  &#8226;  Approved SOPs &amp; P&amp;IDs  &#8226;  Markups  &#8226;  Evidence</text>
+        </g>
+
+        <line x1="546" y1="598" x2="546" y2="616" stroke="#000000" stroke-width="1.8" marker-end="url(#bw-arr)"/>
+
+        <!-- 09 PLATFORM SERVICES -->
+        <g class="clickable-sub plane-node plane-c" onclick="inspectSub('09')">
+          <rect class="svg-subbox" x="36" y="618" width="1020" height="54" rx="5" fill="#e4e4e7" stroke="#000000" stroke-width="1.5"/>
+          <text class="svg-title" x="546" y="641" font-size="14" font-weight="700" fill="#000000" text-anchor="middle">09. Platform Services</text>
+          <text class="svg-muted" x="546" y="660" font-size="11.5" fill="#18181b" text-anchor="middle">Storage (WAL + Dual-Slot Commit)  &#8226;  Networking &amp; Sync  &#8226;  Identity  &#8226;  QoS Service Bus  &#8226;  Plugin / SCADA Sandbox</text>
+        </g>
+
+        <line x1="546" y1="672" x2="546" y2="690" stroke="#000000" stroke-width="1.8" marker-end="url(#bw-arr)"/>
+
+        <!-- SYSTEM CORE & RESOURCE MANAGEMENT -->
+        <g class="clickable-sub plane-node plane-a" onclick="inspectSub('syscore')">
+          <rect class="bw-hdr-sys" x="36" y="692" width="1020" height="60" rx="5" fill="#27272a" stroke="#000000" stroke-width="1.8"/>
+          <text x="546" y="717" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">System Core &amp; Resource Management (Scheduling &amp; OS Budgets)</text>
+          <text x="546" y="738" font-size="11.5" fill="#e4e4e7" text-anchor="middle">Scheduling Policies  &#8226;  Memory Pressure  &#8226;  CPU/GPU/NPU Budgets  &#8226;  Thermal &amp; Power Mgmt  &#8226;  Crash Recovery &amp; OTA</text>
+        </g>
+
+        <line x1="546" y1="752" x2="546" y2="770" stroke="#000000" stroke-width="1.8" marker-end="url(#bw-arr)"/>
+
+        <!-- 10 DAL -->
+        <g class="clickable-sub plane-node plane-a" onclick="inspectSub('10')">
+          <rect class="svg-subbox" x="36" y="772" width="1020" height="54" rx="5" fill="#f4f4f5" stroke="#000000" stroke-width="1.6"/>
+          <text class="svg-title" x="546" y="795" font-size="14" font-weight="700" fill="#000000" text-anchor="middle">10. Device Abstraction Layer (DAL — Capability Discovery &amp; Interfaces)</text>
+          <text class="svg-muted" x="546" y="814" font-size="11.5" fill="#18181b" text-anchor="middle">Required vs. Optional Sensor CapabilityProfile  &#8226;  Standardized Camera, IMU, Depth, Display, Eye, Hand &amp; Audio Contracts</text>
+        </g>
+
+        <line x1="546" y1="826" x2="546" y2="844" stroke="#000000" stroke-width="1.8" marker-end="url(#bw-arr)"/>
+
+        <!-- BASE OS / KERNEL / VENDOR DRIVERS -->
+        <g class="clickable-sub" onclick="inspectSub('baseos')">
+          <rect class="svg-subbox" x="36" y="846" width="1020" height="46" rx="5" fill="#ffffff" stroke="#000000" stroke-width="1.4" stroke-dasharray="4,2"/>
+          <text class="svg-title" x="546" y="873" font-size="12.5" font-weight="700" fill="#000000" text-anchor="middle">Inherited Base OS Foundation (Android/AOSP &amp; Linux Kernel &#8226; Vendor GPU/NPU Drivers &#8226; Firmware &#8226; Inherited Services)</text>
+        </g>
+
+        <!-- HARDWARE BAR -->
+        <rect x="36" y="908" width="1288" height="44" rx="5" fill="#000000"/>
+        <text x="680" y="934" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">HEADSET GOGGLES HARDWARE (Generic): Required (IMU, World Cam, Displays, Compute/PMU) + Optional (Depth, Eye, Hand, NPU, Shutter, Audio)</text>
+
+        <!-- RIGHT PILLARS: 11 & 12 -->
+        <g class="clickable-sub plane-node gov" onclick="inspectSub('11')">
+          <rect class="svg-panel bw-plane-gov" x="1080" y="76" width="244" height="404" rx="6" fill="#ffffff" stroke="#000000" stroke-width="2.2"/>
+          <rect class="bw-hdr-gov" x="1080" y="76" width="244" height="42" rx="4" fill="#000000"/>
+          <text x="1202" y="102" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">11. Security, Privacy &amp; Safety</text>
+          <text class="svg-title" x="1202" y="150" font-size="12" font-weight="700" fill="#000000" text-anchor="middle">Cross-Cutting Governance</text>
+          <text class="svg-text" x="1202" y="186" font-size="11.5" fill="#111111" text-anchor="middle">&#8226; Hardware Sensor Enclaves</text>
+          <text class="svg-text" x="1202" y="214" font-size="11.5" fill="#111111" text-anchor="middle">&#8226; Privacy LED Power Loopback</text>
+          <text class="svg-text" x="1202" y="242" font-size="11.5" fill="#111111" text-anchor="middle">&#8226; 3D Privacy-Zone Redaction</text>
+          <text class="svg-text" x="1202" y="270" font-size="11.5" fill="#111111" text-anchor="middle">&#8226; Fail-Open Optical Watchdog</text>
+          <text class="svg-text" x="1202" y="298" font-size="11.5" fill="#111111" text-anchor="middle">&#8226; Safety Conflicts Block Step</text>
+          <text class="svg-text" x="1202" y="326" font-size="11.5" fill="#111111" text-anchor="middle">&#8226; Independent Isolation Check</text>
+          <text class="svg-text" x="1202" y="354" font-size="11.5" fill="#111111" text-anchor="middle">&#8226; Untrusted OCR Quarantine</text>
+          <text class="svg-text" x="1202" y="382" font-size="11.5" fill="#111111" text-anchor="middle">&#8226; Tamper-Evident Audit Chain</text>
+          <text class="svg-muted" x="1202" y="454" font-size="10.5" font-weight="700" fill="#333333" text-anchor="middle">Non-Bypassable Across All Layers</text>
+        </g>
+
+        <g class="clickable-sub plane-node gov" onclick="inspectSub('12')">
+          <rect class="svg-panel" x="1080" y="494" width="244" height="398" rx="6" fill="#f4f4f5" stroke="#000000" stroke-width="1.6"/>
+          <rect x="1080" y="494" width="244" height="42" rx="4" fill="#3f3f46"/>
+          <text x="1202" y="520" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">12. Developer Ecosystem</text>
+          <text class="svg-title" x="1202" y="566" font-size="12" font-weight="700" fill="#000000" text-anchor="middle">Build, Simulate &amp; Certify</text>
+          <text class="svg-text" x="1202" y="602" font-size="11.5" fill="#111111" text-anchor="middle">&#8226; Versioned SpatialOS SDK</text>
+          <text class="svg-text" x="1202" y="630" font-size="11.5" fill="#111111" text-anchor="middle">&#8226; Synthetic 6DoF Simulator</text>
+          <text class="svg-text" x="1202" y="658" font-size="11.5" fill="#111111" text-anchor="middle">&#8226; CAD &amp; P&amp;ID Asset Toolchain</text>
+          <text class="svg-text" x="1202" y="686" font-size="11.5" fill="#111111" text-anchor="middle">&#8226; Enclave-Safe Telemetry</text>
+          <text class="svg-text" x="1202" y="714" font-size="11.5" fill="#111111" text-anchor="middle">&#8226; App &amp; Plugin Certification</text>
+          <text class="svg-text" x="1202" y="742" font-size="11.5" fill="#111111" text-anchor="middle">&#8226; SCADA/ERP Connector Specs</text>
+          <text class="svg-muted" x="1202" y="864" font-size="10.5" font-weight="700" fill="#333333" text-anchor="middle">Powers Apps &amp; Connectors Above</text>
+        </g>
+      </svg>
+      <div class="ieee-caption"><strong>Fig. 1.</strong> Layered Operating System Architecture of SpatialOS (Revision 2.1), illustrating ecosystem applications and connectors above the 12 core subsystems, explicit System Core resource policies, DAL capability contracts, and the inherited Android/Linux host foundation.</div>
+    </div>
+    <div class="inspector-drawer" id="inspectorDrawer">
+      <div class="inspector-title" id="inspectorTitle">Click any layer or subsystem in Fig. 1 above to inspect its internal services/modules:</div>
+      <div class="inspector-modules" id="inspectorModules">
+        <span class="mod-pill">Saved IEEE SVGs preserve pure black-and-white vector clarity without module clutter.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- FIG 2: HARDWARE-TO-PHOTON & ENVIRONMENT-TO-XR PIPELINE (IEEE B&W)     -->
+  <!-- ===================================================================== -->
+  <section class="diagram-card">
+    <div class="card-head">
+      <div>
+        <h2>Fig. 2 — Hardware-to-Photon &amp; Environment-to-XR Pipeline <span class="badge">IEEE B&amp;W</span></h2>
+        <div class="sub">Six separated timing frequencies, Plane B fast-path vs. async split, illustrative Plane C, and System Core/Governance constraints.</div>
+      </div>
+      <div class="card-actions">
+        <button class="outline" onclick="exportSVG('svg-master-2', 'Fig_02_Hardware_to_Photon_Pipeline_IEEE_BW.svg')">Export SVG</button>
+        <button class="outline" onclick="exportPNG('svg-master-2', 'Fig_02_Hardware_to_Photon_Pipeline_IEEE_BW.png')">Export PNG (3x)</button>
+      </div>
+    </div>
+    <div class="svg-stage">
+      <svg id="svg-master-2" viewBox="0 0 1440 650" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">
+        <defs>
+          <marker id="p2-bw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/></marker>
+          <marker id="p2-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#3f3f46"/></marker>
+        </defs>
+
+        <rect class="svg-canvas-bg" x="0" y="0" width="1440" height="650" fill="#ffffff"/>
+        <text class="svg-title" x="28" y="34" font-size="18" font-weight="700" fill="#000000">End-to-End Motion-to-Photon &amp; Environment-to-XR Pipeline (Rev. 2.1)</text>
+        <text class="svg-muted" x="28" y="54" font-size="11.5" fill="#333333">6 Independent Rates: IMU Sampling | Camera Frame | Pose-Est | Pose-Predict | Render | Display Refresh (e.g., 11.11 ms period @ 90 Hz &#8800; total MTP)</text>
+
+        <rect class="svg-panel bw-plane-a" x="24" y="70" width="1392" height="146" rx="6" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+        <text class="svg-title" x="38" y="90" font-size="11.5" font-weight="700" fill="#000000">PLANE A — POSE &amp; SCANOUT (Design Target: &lt; 11–16 ms End-to-End MTP on Dedicated XR Silicon; Not Yet Demonstrated | Solid Bold = Deadline-Target)</text>
+
+        <rect class="svg-panel bw-plane-b" x="24" y="230" width="1392" height="168" rx="6" fill="#f4f4f5" stroke="#000000" stroke-width="1.4"/>
+        <text class="svg-title" x="38" y="250" font-size="11.5" font-weight="700" fill="#000000">PLANE B (SPLIT):</text>
+        <text class="svg-title" x="258" y="250" font-size="11.5" font-weight="700" fill="#000000">Fast-Path Depth &amp; Hand Tracking (&#8804; 16–33 ms Soft Target) vs. Decoupled Async Scene Recon, Part Pose &amp; OCR (2–30 Hz)</text>
+
+        <rect class="svg-panel bw-plane-c" x="24" y="412" width="1392" height="130" rx="6" fill="#fafafa" stroke="#333333" stroke-width="1.3" stroke-dasharray="6,4"/>
+        <text class="svg-title" x="38" y="432" font-size="11.5" font-weight="700" fill="#000000">PLANE C — ASYNCHRONOUS AI, KNOWLEDGE &amp; PERSISTENCE (50 ms+ Illustrative Async Category | Dashed = Best-Effort)</text>
+
+        <rect class="svg-panel bw-plane-gov" x="24" y="556" width="1392" height="78" rx="6" fill="#e4e4e7" stroke="#000000" stroke-width="1.6"/>
+        <text class="svg-title" x="38" y="578" font-size="11.5" font-weight="700" fill="#000000">SYSTEM CORE + GOVERNANCE (11) — Scheduling/Resource Budgets, Thermal Scaling, Raw Enclaves, Safety Conflict Blocking (Inv. 1–4)</text>
+        <text class="svg-text" x="38" y="598" font-size="10.5" fill="#18181b">MTP Span: Physical Motion &#8594; Sensor Sampling &#8594; Hardware Timestamping &#8594; Pose Est/Predict &#8594; Stereo Render &#8594; Display Submit &#8594; Pixel Response.</text>
+        <text class="svg-muted" x="38" y="618" font-size="10.5" fill="#27272a">Note: General-purpose mobile/Android OSes operate on best-effort latency budgets rather than guaranteed deterministic Plane A deadlines.</text>
+
+        <g class="plane-node plane-a">
+          <rect class="svg-subbox" x="44" y="106" width="216" height="94" rx="5" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+          <text class="svg-title" x="152" y="126" font-size="11.5" font-weight="700" fill="#000000" text-anchor="middle">10.1 Sensor Acquisition</text>
+          <text class="svg-muted" x="152" y="144" font-size="10.5" fill="#222222" text-anchor="middle">IMU: 400–1000 Hz</text>
+          <text class="svg-muted" x="152" y="160" font-size="10.5" fill="#222222" text-anchor="middle">Cam Frame: 30–120 Hz</text>
+          <text class="svg-title" x="152" y="182" font-size="10" font-weight="700" fill="#000000" text-anchor="middle">SPSC Ring &#8594; 11.1 Enclave</text>
+
+          <rect class="svg-subbox" x="316" y="106" width="236" height="94" rx="5" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+          <text class="svg-title" x="434" y="126" font-size="11.5" font-weight="700" fill="#000000" text-anchor="middle">03.1 &amp; 03.2 Spatial Runtime</text>
+          <text class="svg-muted" x="434" y="144" font-size="10.5" fill="#222222" text-anchor="middle">Pose Est: 30–90 Hz</text>
+          <text class="svg-muted" x="434" y="160" font-size="10.5" fill="#222222" text-anchor="middle">Pose Predict: 90–240 Hz</text>
+          <text class="svg-title" x="434" y="182" font-size="10" font-weight="700" fill="#000000" text-anchor="middle">Smooth Local Frame L + Slew</text>
+
+          <rect class="svg-subbox" x="620" y="106" width="260" height="94" rx="5" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+          <text class="svg-title" x="750" y="126" font-size="11.5" font-weight="700" fill="#000000" text-anchor="middle">05.1 &amp; 05.2 Render &amp; Blend</text>
+          <text class="svg-muted" x="750" y="144" font-size="10.5" fill="#222222" text-anchor="middle">Render Rate: 72–120 Hz</text>
+          <text class="svg-muted" x="750" y="160" font-size="10.5" fill="#222222" text-anchor="middle">Pass-Through &amp; Occlusion</text>
+          <text class="svg-title" x="750" y="182" font-size="10" font-weight="700" fill="#000000" text-anchor="middle">Late-Stage Reprojection</text>
+
+          <rect class="svg-subbox" x="954" y="106" width="220" height="94" rx="5" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+          <text class="svg-title" x="1064" y="126" font-size="11.5" font-weight="700" fill="#000000" text-anchor="middle">10.3 Display &amp; Optics</text>
+          <text class="svg-muted" x="1064" y="144" font-size="10.5" fill="#222222" text-anchor="middle">Display Refresh: 72–120 Hz</text>
+          <text class="svg-muted" x="1064" y="160" font-size="10.5" fill="#222222" text-anchor="middle">(11.11 ms period @ 90 Hz)</text>
+          <text class="svg-title" x="1064" y="182" font-size="10" font-weight="700" fill="#000000" text-anchor="middle">Fail-Open Watchdog (Inv. 1)</text>
+
+          <rect x="1220" y="116" width="176" height="74" rx="5" fill="#000000"/>
+          <text x="1308" y="142" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">WEARER PHOTONS</text>
+          <text x="1308" y="160" font-size="10" fill="#e5e7eb" text-anchor="middle">Design MTP Target &lt;11–16 ms</text>
+          <text x="1308" y="176" font-size="9.5" fill="#d4d4d8" text-anchor="middle">(Target Budget, Not Verified)</text>
+
+          <path d="M 260 153 L 316 153" fill="none" stroke="#000000" stroke-width="2.4" marker-end="url(#p2-bw)"/>
+          <path d="M 552 153 L 620 153" fill="none" stroke="#000000" stroke-width="2.4" marker-end="url(#p2-bw)"/>
+          <path d="M 880 153 L 954 153" fill="none" stroke="#000000" stroke-width="2.4" marker-end="url(#p2-bw)"/>
+          <path d="M 1174 153 L 1220 153" fill="none" stroke="#000000" stroke-width="2.4" marker-end="url(#p2-bw)"/>
+        </g>
+
+        <g class="plane-node plane-b">
+          <rect class="svg-subbox" x="44" y="268" width="230" height="112" rx="5" fill="#ffffff" stroke="#000000" stroke-width="1.4"/>
+          <text class="svg-title" x="159" y="290" font-size="11.5" font-weight="700" fill="#000000" text-anchor="middle">06.1 &amp; 06.2 Depth &amp; Scene</text>
+          <text class="svg-muted" x="159" y="308" font-size="10" fill="#222222" text-anchor="middle">Fast-Path Occlusion Mask</text>
+          <text class="svg-muted" x="159" y="324" font-size="10" fill="#222222" text-anchor="middle">Async Scene Meshing (2–30 Hz)</text>
+          <text class="svg-title" x="159" y="364" font-size="10" font-weight="700" fill="#000000" text-anchor="middle">Plane A/B Snapshot &#8594; 05.3</text>
+
+          <rect class="svg-subbox" x="326" y="268" width="240" height="112" rx="5" fill="#ffffff" stroke="#000000" stroke-width="1.4"/>
+          <text class="svg-title" x="446" y="290" font-size="11.5" font-weight="700" fill="#000000" text-anchor="middle">06.3–06.5 Parts, Hand &amp; OCR</text>
+          <text class="svg-muted" x="446" y="308" font-size="10" fill="#222222" text-anchor="middle">06.4 Hand/Gaze (Fast-Path)</text>
+          <text class="svg-muted" x="446" y="324" font-size="10" fill="#222222" text-anchor="middle">06.3 Part Pose &amp; 06.5 OCR (Async)</text>
+          <text class="svg-title" x="446" y="364" font-size="10" font-weight="700" fill="#000000" text-anchor="middle">OCR &#8594; 11.2 Quarantine</text>
+
+          <rect class="svg-subbox" x="620" y="268" width="260" height="112" rx="5" fill="#ffffff" stroke="#000000" stroke-width="1.4"/>
+          <text class="svg-title" x="750" y="290" font-size="11.5" font-weight="700" fill="#000000" text-anchor="middle">04. World Model (Spatial Truth)</text>
+          <text class="svg-muted" x="750" y="308" font-size="10" fill="#222222" text-anchor="middle">Entity Graph &amp; Causal Topology</text>
+          <text class="svg-muted" x="750" y="324" font-size="10" fill="#222222" text-anchor="middle">LOD Mesh &amp; CAD Twin Registry</text>
+          <text class="svg-title" x="750" y="364" font-size="10" font-weight="700" fill="#000000" text-anchor="middle">Persistent Anchor Frame (A)</text>
+
+          <rect class="svg-subbox" x="936" y="268" width="270" height="112" rx="5" fill="#ffffff" stroke="#000000" stroke-width="1.4"/>
+          <text class="svg-title" x="1071" y="290" font-size="11.5" font-weight="700" fill="#000000" text-anchor="middle">02 &amp; 01 Interaction &amp; Shell</text>
+          <text class="svg-muted" x="1071" y="308" font-size="10" fill="#222222" text-anchor="middle">Multimodal Intent Fusion</text>
+          <text class="svg-muted" x="1071" y="324" font-size="10" fill="#222222" text-anchor="middle">Approved SOP vs AI Badge UI</text>
+          <text class="svg-title" x="1071" y="364" font-size="10" font-weight="700" fill="#000000" text-anchor="middle">Publishes Layout &#8594; 05.4</text>
+
+          <path d="M 274 324 L 326 324" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#p2-bw)"/>
+          <path d="M 566 324 L 620 324" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#p2-bw)"/>
+          <path d="M 880 324 L 936 324" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#p2-bw)"/>
+        </g>
+
+        <path class="plane-node plane-ab" d="M 222 268 L 222 214 L 710 214 L 710 200" fill="none" stroke="#000000" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#p2-bw)"/>
+        <path class="plane-node plane-ab" d="M 1071 268 L 1071 222 L 790 222 L 790 200" fill="none" stroke="#000000" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#p2-bw)"/>
+        <path class="plane-node plane-b" d="M 192 200 L 192 268" fill="none" stroke="#000000" stroke-width="1.6" marker-end="url(#p2-bw)"/>
+
+        <g class="plane-node plane-c">
+          <rect class="svg-subbox" x="140" y="448" width="340" height="78" rx="5" fill="#ffffff" stroke="#333333" stroke-width="1.4" stroke-dasharray="5,3"/>
+          <text class="svg-title" x="310" y="470" font-size="11.5" font-weight="700" fill="#000000" text-anchor="middle">08. Info Vault &amp; Asset Registry</text>
+          <text class="svg-muted" x="310" y="488" font-size="10" fill="#222222" text-anchor="middle">Serial/Revision-Locked SOPs, P&amp;IDs, Markups</text>
+          <text class="svg-title" x="310" y="508" font-size="10" font-weight="700" fill="#000000" text-anchor="middle">Authoritative Document Owner</text>
+
+          <rect class="svg-subbox" x="540" y="448" width="360" height="78" rx="5" fill="#ffffff" stroke="#333333" stroke-width="1.4" stroke-dasharray="5,3"/>
+          <text class="svg-title" x="720" y="470" font-size="11.5" font-weight="700" fill="#000000" text-anchor="middle">07. AI Context &amp; Repair Planner</text>
+          <text class="svg-muted" x="720" y="488" font-size="10" fill="#222222" text-anchor="middle">Separates AI Suggestions from Approved SOPs</text>
+          <text class="svg-title" x="720" y="508" font-size="10" font-weight="700" fill="#000000" text-anchor="middle">Gated by 11.4 Safety Blocking Monitor</text>
+
+          <rect class="svg-subbox" x="960" y="448" width="340" height="78" rx="5" fill="#ffffff" stroke="#333333" stroke-width="1.4" stroke-dasharray="5,3"/>
+          <text class="svg-title" x="1130" y="470" font-size="11.5" font-weight="700" fill="#000000" text-anchor="middle">09. WAL, Dual-Slot &amp; SCADA</text>
+          <text class="svg-muted" x="1130" y="488" font-size="10" fill="#222222" text-anchor="middle">Append Log + Dual-Slot Commit + Read-Only PLC</text>
+          <text class="svg-title" x="1130" y="508" font-size="10" font-weight="700" fill="#000000" text-anchor="middle">Conflicts Block Step (Never Auto-Merge)</text>
+
+          <path d="M 480 487 L 540 487" fill="none" stroke="#333333" stroke-width="1.8" stroke-dasharray="4,2" marker-end="url(#p2-gray)"/>
+          <path d="M 900 487 L 960 487" fill="none" stroke="#333333" stroke-width="1.8" stroke-dasharray="4,2" marker-end="url(#p2-gray)"/>
+          <path d="M 750 380 L 750 448" fill="none" stroke="#333333" stroke-width="1.6" stroke-dasharray="4,2" marker-end="url(#p2-gray)"/>
+          <path d="M 885 448 L 1030 380" fill="none" stroke="#333333" stroke-width="1.6" stroke-dasharray="4,2" marker-end="url(#p2-gray)"/>
+        </g>
+      </svg>
+      <div class="ieee-caption"><strong>Fig. 2.</strong> Multi-plane Hardware-to-Photon and Environment-to-XR pipeline separating six timing frequencies, isolating Plane A scanout from split reactive/async Plane B tasks and illustrative best-effort Plane C AI processing.</div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- FIG 3: COORDINATE MATH, OWNERSHIP & 4-TIER MEMORY (IEEE B&W)          -->
+  <!-- ===================================================================== -->
+  <section class="diagram-card">
+    <div class="card-head">
+      <div>
+        <h2>Fig. 3 — Formal Coordinate Math, Data Ownership &amp; 4-Tier Memory <span class="badge">IEEE B&amp;W</span></h2>
+        <div class="sub">Standard column-vector transform notation (W_T_S), tier provenance/promotion policies, separated WAL vs. Dual-Slot Commit, and blocking safety conflicts.</div>
+      </div>
+      <div class="card-actions">
+        <button class="outline" onclick="exportSVG('svg-master-3', 'Fig_03_Coordinate_Math_and_4Tier_Memory_IEEE_BW.svg')">Export SVG</button>
+        <button class="outline" onclick="exportPNG('svg-master-3', 'Fig_03_Coordinate_Math_and_4Tier_Memory_IEEE_BW.png')">Export PNG (3x)</button>
+      </div>
+    </div>
+    <div class="svg-stage">
+      <svg id="svg-master-3" viewBox="0 0 1440 640" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">
+        <defs>
+          <marker id="p3-bw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/></marker>
+        </defs>
+        <rect class="svg-canvas-bg" x="0" y="0" width="1440" height="640" fill="#ffffff"/>
+        <text class="svg-title" x="28" y="34" font-size="18" font-weight="700" fill="#000000">5-Level Coordinate Transform Chain &amp; 4-Tier Memory / Safety Blocking (Rev. 2.1)</text>
+        <text class="svg-muted" x="28" y="54" font-size="11.5" fill="#333333">Column-Vector SE(3):  W_T_S(t) = W_T_A &#183; A_T_L(t) &#183; L_T_B(t) &#183; B_T_S   |   Right-Handed Metric (+X Right, +Y Up, -Z Forward, Meters, Unit Quaternions)</text>
+
+        <rect class="svg-panel" x="28" y="74" width="540" height="544" rx="6" fill="#f4f4f5" stroke="#000000" stroke-width="1.6"/>
+        <text class="svg-title" x="48" y="102" font-size="13.5" font-weight="700" fill="#000000">A. Canonical 5-Level Transform Chain (Right &#8594; Left Frame)</text>
+
+        <g class="plane-node plane-a">
+          <rect class="svg-subbox" x="48" y="120" width="500" height="64" rx="5" fill="#ffffff" stroke="#000000" stroke-width="1.8"/>
+          <text class="svg-title" x="64" y="144" font-size="11.5" font-weight="700" fill="#000000">Level 0: Sensor Frame (S) — B_T_S (Fixed Extrinsic)</text>
+          <text class="svg-muted" x="64" y="164" font-size="10.5" fill="#333333">Calibrated rigid transform + monotonic ns hardware timestamp.</text>
+        </g>
+        <path d="M 298 184 L 298 202" fill="none" stroke="#000000" stroke-width="2" marker-end="url(#p3-bw)"/>
+
+        <g class="plane-node plane-a">
+          <rect class="svg-subbox" x="48" y="204" width="500" height="64" rx="5" fill="#ffffff" stroke="#000000" stroke-width="1.8"/>
+          <text class="svg-title" x="64" y="228" font-size="11.5" font-weight="700" fill="#000000">Level 1: Headset Body Frame (B) — L_T_B(t) (90–240 Hz)</text>
+          <text class="svg-muted" x="64" y="248" font-size="10.5" fill="#333333">Exit-pupil midpoint; carries propagated 6x6 pose covariance &#931;(t).</text>
+        </g>
+        <path d="M 298 268 L 298 286" fill="none" stroke="#000000" stroke-width="2" marker-end="url(#p3-bw)"/>
+
+        <g class="plane-node plane-a">
+          <rect class="svg-subbox" x="48" y="288" width="500" height="68" rx="5" fill="#ffffff" stroke="#000000" stroke-width="1.8"/>
+          <text class="svg-title" x="64" y="312" font-size="11.5" font-weight="700" fill="#000000">Level 2: Local Odometry Frame (L) — A_T_L(t) (Smooth)</text>
+          <text class="svg-muted" x="64" y="332" font-size="10.5" fill="#333333">05 scans here; TrackingLost freezes anchors &amp; gates Inv. 1/2.</text>
+        </g>
+        <path d="M 298 356 L 298 380" fill="none" stroke="#000000" stroke-width="2" marker-end="url(#p3-bw)"/>
+        <text class="svg-title" x="312" y="373" font-size="10" font-weight="700" fill="#000000">Slew-Rate-Limited Relocalization (03.5)</text>
+
+        <g class="plane-node plane-b">
+          <rect class="svg-subbox" x="48" y="382" width="500" height="66" rx="5" fill="#ffffff" stroke="#000000" stroke-width="1.4"/>
+          <text class="svg-title" x="64" y="406" font-size="11.5" font-weight="700" fill="#000000">Level 3: Persistent Anchor Frame (A) — W_T_A</text>
+          <text class="svg-muted" x="64" y="426" font-size="10.5" fill="#333333">Owned by 03; referenced by 04 Twins &amp; 08 Markups via anchor_id.</text>
+        </g>
+        <path d="M 298 448 L 298 470" fill="none" stroke="#000000" stroke-width="2" marker-end="url(#p3-bw)"/>
+
+        <g class="plane-node plane-c">
+          <rect class="svg-subbox" x="48" y="472" width="500" height="130" rx="5" fill="#ffffff" stroke="#333333" stroke-width="1.4" stroke-dasharray="5,3"/>
+          <text class="svg-title" x="64" y="496" font-size="11.5" font-weight="700" fill="#000000">Level 4: Facility World Frame (W) — Multi-Device Alignment</text>
+          <text class="svg-muted" x="64" y="516" font-size="10.5" fill="#333333">Shared facility origin; headsets agree by aligning local anchors</text>
+          <text class="svg-muted" x="64" y="532" font-size="10.5" fill="#333333">against FacilityWorldFrame descriptors (04.5).</text>
+          <text class="svg-title" x="64" y="560" font-size="11" font-weight="700" fill="#000000">W_T_S(t) = W_T_A &#183; A_T_L(t) &#183; L_T_B(t) &#183; B_T_S</text>
+          <text class="svg-muted" x="64" y="580" font-size="10" fill="#333333">Statistical gating via &#931;(t) replaces arbitrary cutoff constants.</text>
+        </g>
+
+        <rect class="svg-panel" x="592" y="74" width="820" height="544" rx="6" fill="#f4f4f5" stroke="#000000" stroke-width="1.6"/>
+        <text class="svg-title" x="612" y="102" font-size="13.5" font-weight="700" fill="#000000">B. Single-Owner 4-Tier Memory, Provenance Promotion &amp; Safety Blocking</text>
+
+        <g class="plane-node plane-c">
+          <rect class="svg-subbox" x="612" y="120" width="376" height="122" rx="5" fill="#ffffff" stroke="#000000" stroke-width="1.3" stroke-dasharray="4,3"/>
+          <text class="svg-title" x="628" y="144" font-size="11.5" font-weight="700" fill="#000000">Tier 1: Working &amp; Episodic Memory (07.2)</text>
+          <text class="svg-muted" x="628" y="164" font-size="10.5" fill="#333333">&#8226; Volatile traces w/ timestamp &amp; covariance &#931;</text>
+          <text class="svg-muted" x="628" y="182" font-size="10.5" fill="#333333">&#8226; UntrustedEnvironmentalText provenance</text>
+          <text class="svg-title" x="628" y="200" font-size="10.5" font-weight="700" fill="#000000">&#8226; Never silently promoted to Tier 2 or Tier 4</text>
+
+          <rect class="svg-subbox" x="1012" y="120" width="380" height="122" rx="5" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+          <text class="svg-title" x="1028" y="144" font-size="11.5" font-weight="700" fill="#000000">Tier 2: Semantic World Graph (04 Owner)</text>
+          <text class="svg-muted" x="1028" y="164" font-size="10.5" fill="#333333">&#8226; 04 owns LOD mesh, CAD geometry &amp; topology</text>
+          <text class="svg-muted" x="1028" y="182" font-size="10.5" fill="#333333">&#8226; Candidate objects need verification to promote</text>
+          <text class="svg-muted" x="1028" y="200" font-size="10.5" fill="#333333">&#8226; References 08 manuals via immutable IDs</text>
+
+          <rect class="svg-subbox" x="612" y="262" width="376" height="126" rx="5" fill="#ffffff" stroke="#000000" stroke-width="1.8"/>
+          <text class="svg-title" x="628" y="286" font-size="11.5" font-weight="700" fill="#000000">Tier 3: Procedural Workflow DAG (07.2 + 11.4)</text>
+          <text class="svg-muted" x="628" y="306" font-size="10.5" fill="#333333">&#8226; Step cursor, measurements &amp; revision IDs</text>
+          <text class="svg-muted" x="628" y="324" font-size="10.5" fill="#333333">&#8226; Append-Only WAL + Dual-Slot Commit (09.1)</text>
+          <text class="svg-title" x="628" y="342" font-size="10.5" font-weight="700" fill="#000000">&#8226; Proves record integrity, NOT physical safety</text>
+
+          <rect class="svg-subbox" x="1012" y="262" width="380" height="126" rx="5" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+          <text class="svg-title" x="1028" y="286" font-size="11.5" font-weight="700" fill="#000000">Tier 4: Knowledge Vault (08 Owner)</text>
+          <text class="svg-muted" x="1028" y="306" font-size="10.5" fill="#333333">&#8226; 08 owns Asset Registry, SOPs, P&amp;IDs, Markups</text>
+          <text class="svg-muted" x="1028" y="324" font-size="10.5" fill="#333333">&#8226; Authoritative revision verified before display</text>
+          <text class="svg-muted" x="1028" y="342" font-size="10.5" fill="#333333">&#8226; Read-Only PLC/SCADA stays in External Owner</text>
+        </g>
+
+        <g class="plane-node gov">
+          <rect class="svg-subbox" x="612" y="418" width="780" height="184" rx="5" fill="#e4e4e7" stroke="#000000" stroke-width="2"/>
+          <text class="svg-title" x="630" y="444" font-size="12" font-weight="700" fill="#000000">Separated WAL + Dual-Slot Commit (09.1) + Deterministic Safety Blocking (11.4)</text>
+          <text class="svg-text" x="630" y="472" font-size="10.5" font-weight="700" fill="#000000">&#8226; Safety Conflicts BLOCK Operation: Conflicting SOP revisions or lockout tags halt execution</text>
+          <text class="svg-text" x="642" y="490" font-size="10.5" fill="#222222">and require authoritative resolution—never auto-merged by LWW or confidence thresholds.</text>
+          <text class="svg-text" x="630" y="516" font-size="10.5" fill="#111111">&#8226; Append-Only WAL (transaction journal) vs. Dual-Slot Commit (power-loss safe slot swap).</text>
+          <text class="svg-text" x="630" y="542" font-size="10.5" fill="#111111">&#8226; Independent Physical Verification: Operator + industrial controls verify physical energy isolation.</text>
+          <text class="svg-muted" x="630" y="572" font-size="10" font-weight="700" fill="#222222">Offline Sync Queue (Online &#8596; Degraded &#8596; Air-Gapped) | Hash-Chained Audit Ledger (11.5)</text>
+        </g>
+
+        <path d="M 800 388 L 800 418" fill="none" stroke="#000000" stroke-width="2" marker-end="url(#p3-bw)"/>
+        <path d="M 1202 388 L 1202 418" fill="none" stroke="#000000" stroke-width="2" marker-end="url(#p3-bw)"/>
+      </svg>
+      <div class="ieee-caption"><strong>Fig. 3.</strong> Five-level right-handed metric coordinate transformation chain using column-vector notation ({}^{W}T_{S}), paired with single-owner four-tier memory provenance rules, separated WAL and dual-slot atomic persistence, and deterministic safety conflict blocking.</div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- FIG 4: INDUSTRIAL INSPECTION & GUIDED REPAIR SEQUENCE (IEEE B&W)      -->
+  <!-- ===================================================================== -->
+  <section class="diagram-card">
+    <div class="card-head">
+      <div>
+        <h2>Fig. 4 — Industrial Equipment Inspection &amp; Guided Repair Sequence <span class="badge">IEEE B&amp;W</span></h2>
+        <div class="sub">Read-only PLC/SCADA with freshness fallback, outdated-SOP revision blocking, AI Recommends Only badge, and independent physical isolation.</div>
+      </div>
+      <div class="card-actions">
+        <button class="outline" onclick="exportSVG('svg-master-4', 'Fig_04_Industrial_Inspection_Repair_Sequence_IEEE_BW.svg')">Export SVG</button>
+        <button class="outline" onclick="exportPNG('svg-master-4', 'Fig_04_Industrial_Inspection_Repair_Sequence_IEEE_BW.png')">Export PNG (3x)</button>
+      </div>
+    </div>
+    <div class="svg-stage">
+      <svg id="svg-master-4" viewBox="0 0 1440 790" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">
+        <defs>
+          <marker id="s-bw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/></marker>
+        </defs>
+        <rect class="svg-canvas-bg" x="0" y="0" width="1440" height="790" fill="#ffffff"/>
+        <text class="svg-title" x="28" y="34" font-size="18" font-weight="700" fill="#000000">Industrial Equipment Inspection &amp; Guided Repair — Sequence (Rev. 2.1)</text>
+        <text class="svg-muted" x="28" y="54" font-size="11.5" fill="#333333">Asset Registry + Read-Only SCADA Freshness + Authoritative SOP vs. AI Suggestion + Independent Physical Isolation Verification</text>
+
+        <g font-size="10.5" font-weight="700" text-anchor="middle">
+          <rect x="24" y="74" width="122" height="40" rx="4" fill="#000000"/><text x="85" y="98" fill="#ffffff">Operator</text>
+          <rect x="166" y="74" width="136" height="40" rx="4" fill="#27272a"/><text x="234" y="98" fill="#ffffff">06+03 Percept/Run</text>
+          <rect x="322" y="74" width="136" height="40" rx="4" fill="#000000"/><text x="390" y="98" fill="#ffffff">11 Security/Safety</text>
+          <rect x="478" y="74" width="130" height="40" rx="4" fill="#3f3f46"/><text x="543" y="98" fill="#ffffff">04 World Model</text>
+          <rect x="628" y="74" width="140" height="40" rx="4" fill="#3f3f46"/><text x="698" y="98" fill="#ffffff">08 Vault &amp; Assets</text>
+          <rect x="788" y="74" width="144" height="40" rx="4" fill="#52525b"/><text x="860" y="98" fill="#ffffff">09.5 SCADA (RO)</text>
+          <rect x="952" y="74" width="140" height="40" rx="4" fill="#52525b"/><text x="1022" y="98" fill="#ffffff">07 AI Context</text>
+          <rect x="1112" y="74" width="136" height="40" rx="4" fill="#27272a"/><text x="1180" y="98" fill="#ffffff">09 WAL &amp; Audit</text>
+          <rect x="1268" y="74" width="144" height="40" rx="4" fill="#000000"/><text x="1340" y="98" fill="#ffffff">01+02+05 UI</text>
+        </g>
+
+        <g stroke="#71717a" stroke-width="1.3" stroke-dasharray="5,4">
+          <line x1="85" y1="114" x2="85" y2="764"/>
+          <line x1="234" y1="114" x2="234" y2="764"/>
+          <line x1="390" y1="114" x2="390" y2="764"/>
+          <line x1="543" y1="114" x2="543" y2="764"/>
+          <line x1="698" y1="114" x2="698" y2="764"/>
+          <line x1="860" y1="114" x2="860" y2="764"/>
+          <line x1="1022" y1="114" x2="1022" y2="764"/>
+          <line x1="1180" y1="114" x2="1180" y2="764"/>
+          <line x1="1340" y1="114" x2="1340" y2="764"/>
+        </g>
+
+        <g style="paint-order: stroke; stroke: #ffffff; stroke-width: 6px; stroke-linejoin: round;">
+          <path d="M 85 146 L 234 146" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#s-bw)"/>
+          <text class="svg-text" x="159" y="139" font-size="10" font-weight="700" fill="#000000" stroke="#ffffff" text-anchor="middle">1. Scan asset &amp; query</text>
+
+          <path d="M 234 178 L 390 178" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#s-bw)"/>
+          <text class="svg-text" x="312" y="171" font-size="10" font-weight="700" fill="#000000" stroke="#ffffff" text-anchor="middle">2. 6DoF pose + cov &#931;</text>
+
+          <path d="M 390 210 L 1022 210" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#s-bw)"/>
+          <text class="svg-text" x="706" y="203" font-size="10" font-weight="700" fill="#000000" stroke="#ffffff" text-anchor="middle">3. Redacted scan + UntrustedEnvironmentalText quarantine on serial/gauge OCR</text>
+
+          <path d="M 1022 244 L 543 244" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#s-bw)"/>
+          <text class="svg-text" x="782" y="237" font-size="10" font-weight="700" fill="#000000" stroke="#ffffff" text-anchor="middle">4. Query 04 Spatial Topology (feeds_fluid_to / electrically_isolates) &amp; anchor_id</text>
+
+          <path d="M 1022 280 L 698 280" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#s-bw)"/>
+          <text class="svg-text" x="860" y="273" font-size="10" font-weight="700" fill="#000000" stroke="#ffffff" text-anchor="middle">5. Verify Asset Serial &amp; Authoritative Approved SOP Revision (08.4)</text>
+
+          <path d="M 1022 316 L 860 316" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#s-bw)"/>
+          <text class="svg-text" x="941" y="309" font-size="10" font-weight="700" fill="#000000" stroke="#ffffff" text-anchor="middle">6. Read-only SCADA query</text>
+          <path d="M 860 344 L 1022 344" fill="none" stroke="#000000" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#s-bw)"/>
+          <text class="svg-muted" x="941" y="337" font-size="9.5" fill="#222222" stroke="#ffffff" text-anchor="middle">Freshness + Quality (Stale/Missing &#8594; Manual Check)</text>
+
+          <rect x="954" y="362" width="136" height="30" rx="4" fill="#f4f4f5" stroke="#000000" stroke-width="1.3"/>
+          <text x="1022" y="381" font-size="10" font-weight="700" fill="#000000" stroke="none" text-anchor="middle">7. AI Suggest Only</text>
+
+          <path d="M 1022 412 L 390 412" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#s-bw)"/>
+          <text class="svg-text" x="706" y="405" font-size="10" font-weight="700" fill="#000000" stroke="#ffffff" text-anchor="middle">8. Gate: Outdated/Conflict SOP check + Cov &#931; + Telemetry freshness + Lockout state</text>
+
+          <rect x="358" y="430" width="1020" height="154" rx="5" fill="#ffffff" fill-opacity="0.7" stroke="#000000" stroke-width="1.6" stroke-dasharray="6,3"/>
+          <rect x="358" y="430" width="210" height="22" fill="#000000" stroke="none"/>
+          <text x="463" y="445" font-size="10" font-weight="700" fill="#ffffff" stroke="none" text-anchor="middle">ALT: Safety &amp; Revision Gate</text>
+
+          <path d="M 390 472 L 1022 472" fill="none" stroke="#000000" stroke-width="2" marker-end="url(#s-bw)"/>
+          <text x="706" y="465" font-size="10" font-weight="700" fill="#000000" stroke="#ffffff" text-anchor="middle">BLOCK: Outdated/Conflicting SOP OR High Cov &#931; (Inv. 2) OR Unverified Serial</text>
+          <path d="M 1022 496 L 1340 496" fill="none" stroke="#000000" stroke-width="2" marker-end="url(#s-bw)"/>
+          <text x="1181" y="489" font-size="9.5" font-weight="700" fill="#000000" stroke="#ffffff" text-anchor="middle">Block display as approved; manual verify</text>
+
+          <line x1="358" y1="514" x2="1378" y2="514" stroke="#000000" stroke-width="1" stroke-dasharray="4,4"/>
+
+          <path d="M 1022 538 L 1180 538" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#s-bw)"/>
+          <text x="1101" y="531" font-size="9.5" font-weight="700" fill="#000000" stroke="#ffffff" text-anchor="middle">9a. WAL + Dual-Slot Commit</text>
+          <path d="M 1022 568 L 1340 568" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#s-bw)"/>
+          <text class="svg-text" x="1181" y="561" font-size="9.5" font-weight="700" fill="#000000" stroke="#ffffff" text-anchor="middle">9b. Approved SOP + labeled AI Suggestion</text>
+
+          <path d="M 85 622 L 390 622" fill="none" stroke="#000000" stroke-width="2" marker-end="url(#s-bw)"/>
+          <text class="svg-text" x="96" y="613" font-size="10" font-weight="700" fill="#000000" stroke="#ffffff" text-anchor="start">10. Operator + safety PLC independently verify isolation (AI never certifies safe)</text>
+
+          <path d="M 85 662 L 1340 662" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#s-bw)"/>
+          <text class="svg-text" x="712" y="655" font-size="10" font-weight="700" fill="#000000" stroke="#ffffff" text-anchor="middle">11. Record diagnostic measurement &amp; confirm step (gaze+pinch / enclave voice / haptic)</text>
+
+          <path d="M 1022 704 L 1180 704" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#s-bw)"/>
+          <text class="svg-text" x="1101" y="697" font-size="10" font-weight="700" fill="#000000" stroke="#ffffff" text-anchor="middle">12. Sign 11.5 Audit</text>
+          <path d="M 1022 738 L 698 738" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#s-bw)"/>
+          <text class="svg-text" x="860" y="731" font-size="10" font-weight="700" fill="#000000" stroke="#ffffff" text-anchor="middle">13. Store redacted diagnostic evidence &amp; field report (08.5)</text>
+        </g>
+      </svg>
+      <div class="ieee-caption"><strong>Fig. 4.</strong> Cross-subsystem industrial equipment inspection and repair sequence enforcing read-only PLC/SCADA freshness checks, authoritative SOP revision blocking, visible separation of AI recommendations from approved procedures, and independent physical isolation verification.</div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- FIG 5: MODULE DEPENDENCY DAG & REPO-INSPECTED STATUS (IEEE B&W)       -->
+  <!-- ===================================================================== -->
+  <section class="diagram-card">
+    <div class="card-head">
+      <div>
+        <h2>Fig. 5 — Acyclic Dependency Architecture &amp; Repo-Inspected Status <span class="badge">IEEE B&amp;W</span></h2>
+        <div class="sub">Non-AI critical path (Plane A), shared services, async Plane C path, circular dependency elimination, and static repository audit evidence.</div>
+      </div>
+      <div class="card-actions">
+        <button class="outline" onclick="exportSVG('svg-master-5', 'Fig_05_Dependency_DAG_and_Repo_Status_IEEE_BW.svg')">Export SVG</button>
+        <button class="outline" onclick="exportPNG('svg-master-5', 'Fig_05_Dependency_DAG_and_Repo_Status_IEEE_BW.png')">Export PNG (3x)</button>
+      </div>
+    </div>
+    <div class="svg-stage">
+      <svg id="svg-master-5" viewBox="0 0 1440 650" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">
+        <defs>
+          <marker id="d-bw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/></marker>
+        </defs>
+        <rect class="svg-canvas-bg" x="0" y="0" width="1440" height="650" fill="#ffffff"/>
+        <text class="svg-title" x="28" y="34" font-size="18" font-weight="700" fill="#000000">SpatialOS Acyclic Dependency Architecture &amp; Repository-Inspected Status (Rev. 2.1)</text>
+        <text class="svg-muted" x="28" y="54" font-size="11.5" fill="#333333">Critical Plane A Path Has Zero AI Dependencies  |  03/04/08 Cycles Eliminated  |  Static Audit Evidence Only (Runtime Benchmarking Pending)</text>
+
+        <g class="plane-node plane-b">
+          <rect class="svg-subbox" x="48" y="80" width="440" height="72" rx="5" fill="#f4f4f5" stroke="#000000" stroke-width="1.5"/>
+          <text class="svg-title" x="66" y="106" font-size="12.5" font-weight="700" fill="#000000">01. SpatialOS Experience Layer</text>
+          <text class="svg-muted" x="66" y="128" font-size="10.5" fill="#222222">Repo Status: PARTIAL (Handheld UI) / DESIGNED (3D Shell)</text>
+
+          <rect class="svg-subbox" x="530" y="80" width="440" height="72" rx="5" fill="#f4f4f5" stroke="#000000" stroke-width="1.5"/>
+          <text class="svg-title" x="548" y="106" font-size="12.5" font-weight="700" fill="#000000">02. Application &amp; Interaction Framework</text>
+          <text class="svg-muted" x="548" y="128" font-size="10.5" fill="#222222">Repo Status: IMPLEMENTED (Input/Menu) / PROPOSED (Sandbox)</text>
+        </g>
+
+        <!-- MIDDLE LEFT: CRITICAL NON-AI PATH (03 & 05) -->
+        <rect class="svg-panel bw-plane-a" x="48" y="182" width="440" height="236" rx="6" fill="#ffffff" stroke="#000000" stroke-width="2.2"/>
+        <text class="svg-title" x="66" y="206" font-size="11" font-weight="700" fill="#000000">CRITICAL NON-AI PATH (PLANE A — ZERO AI DEPENDENCY)</text>
+
+        <g class="plane-node plane-a">
+          <rect class="svg-subbox" x="66" y="222" width="404" height="76" rx="5" fill="#f4f4f5" stroke="#000000" stroke-width="1.6"/>
+          <text class="svg-title" x="82" y="246" font-size="12" font-weight="700" fill="#000000">05. Rendering Engine</text>
+          <text class="svg-muted" x="82" y="266" font-size="10.5" fill="#222222">Repo Status: IMPLEMENTED (Filament) / PROTOTYPE (Stereo)</text>
+          <text class="svg-title" x="82" y="282" font-size="9.5" font-weight="700" fill="#000000">Never blocks on 07 AI, 08 Vault, or 09.2 Sync</text>
+
+          <rect class="svg-subbox" x="66" y="322" width="404" height="76" rx="5" fill="#f4f4f5" stroke="#000000" stroke-width="1.6"/>
+          <text class="svg-title" x="82" y="346" font-size="12" font-weight="700" fill="#000000">03. Spatial Runtime (Owns anchor_id poses)</text>
+          <text class="svg-muted" x="82" y="366" font-size="10.5" fill="#222222">Repo Status: PARTIAL (ARCore Wrapper) / DESIGNED (5-Level)</text>
+          <text class="svg-title" x="82" y="382" font-size="9.5" font-weight="700" fill="#000000">Provides predicted pose (Plane A) &#8594; 05</text>
+
+          <path d="M 268 322 L 268 298" fill="none" stroke="#000000" stroke-width="2.4" marker-end="url(#d-bw)"/>
+        </g>
+
+        <!-- MIDDLE RIGHT: PERCEPTION, WORLD MODEL, AI, INFO -->
+        <g class="plane-node plane-b">
+          <rect class="svg-subbox bw-plane-c" x="530" y="182" width="440" height="72" rx="5" fill="#ffffff" stroke="#000000" stroke-width="1.4" stroke-dasharray="5,3"/>
+          <text class="svg-title" x="548" y="208" font-size="12" font-weight="700" fill="#000000">07. AI Context Engine (Async Plane C)</text>
+          <text class="svg-muted" x="548" y="228" font-size="10.5" fill="#222222">Repo Status: PROTOTYPE (Static 6-Step) / PROPOSED (LLM/Gate)</text>
+
+          <rect class="svg-subbox" x="530" y="270" width="210" height="72" rx="5" fill="#f4f4f5" stroke="#000000" stroke-width="1.4"/>
+          <text class="svg-title" x="544" y="294" font-size="11.5" font-weight="700" fill="#000000">04. World Model</text>
+          <text class="svg-muted" x="544" y="312" font-size="10" fill="#222222">PARTIAL (SceneGraph)</text>
+          <text class="svg-title" x="544" y="328" font-size="9.5" font-weight="700" fill="#000000">Owns Geometry/Topology</text>
+
+          <rect class="svg-subbox" x="760" y="270" width="210" height="72" rx="5" fill="#ffffff" stroke="#000000" stroke-width="1.4" stroke-dasharray="5,3"/>
+          <text class="svg-title" x="774" y="294" font-size="11.5" font-weight="700" fill="#000000">08. Information Vault</text>
+          <text class="svg-muted" x="774" y="312" font-size="10" fill="#222222">PARTIAL (.glb) / PROPOSED</text>
+          <text class="svg-title" x="774" y="328" font-size="9.5" font-weight="700" fill="#000000">Owns SOPs/Assets (No Cycle)</text>
+
+          <rect class="svg-subbox" x="530" y="358" width="440" height="60" rx="5" fill="#f4f4f5" stroke="#000000" stroke-width="1.4"/>
+          <text class="svg-title" x="548" y="382" font-size="12" font-weight="700" fill="#000000">06. Perception Engine (5 Split Services)</text>
+          <text class="svg-muted" x="548" y="400" font-size="10.5" fill="#222222">Repo Status: PARTIAL (MediaPipe Hands) / PROTOTYPE (Depth/Seg Stubs)</text>
+        </g>
+
+        <!-- SHARED FOUNDATION: 09, SYSTEM CORE, 10 DAL, BASE OS -->
+        <g class="plane-node plane-c">
+          <rect class="svg-subbox" x="48" y="440" width="922" height="44" rx="5" fill="#e4e4e7" stroke="#000000" stroke-width="1.4"/>
+          <text class="svg-title" x="509" y="467" font-size="12" font-weight="700" fill="#000000" text-anchor="middle">09. Platform Services (QoS Bus, WAL+Dual-Slot, Sync, SCADA Bridge) — PROTOTYPE (Logger/Sync Stub) / PROPOSED</text>
+
+          <rect class="svg-subbox" x="48" y="496" width="922" height="44" rx="5" fill="#ffffff" stroke="#000000" stroke-width="1.8"/>
+          <text class="svg-title" x="509" y="522" font-size="12" font-weight="700" fill="#000000" text-anchor="middle">System Core &amp; Resource Management (Scheduling, CPU/GPU/NPU Budgets, Thermal, Recovery) — Status: DESIGNED</text>
+
+          <rect class="svg-subbox" x="48" y="552" width="922" height="44" rx="5" fill="#f4f4f5" stroke="#000000" stroke-width="1.4"/>
+          <text class="svg-title" x="509" y="578" font-size="12" font-weight="700" fill="#000000" text-anchor="middle">10. Device Abstraction Layer (DAL) — PARTIAL (ARCore/Vulkan) / PROTOTYPE (OpenXR Stub)</text>
+
+          <rect x="48" y="606" width="922" height="32" rx="4" fill="#000000"/>
+          <text x="509" y="626" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">Inherited Base OS &amp; Kernel (Android/AOSP, Linux/RTOS + Vendor Drivers) — Status: EXTERNAL DEPENDENCY</text>
+        </g>
+
+        <!-- RIGHT GOVERNANCE & ECOSYSTEM -->
+        <g class="plane-node gov">
+          <rect class="svg-panel bw-plane-gov" x="1006" y="80" width="406" height="270" rx="6" fill="#ffffff" stroke="#000000" stroke-width="2.2"/>
+          <rect x="1006" y="80" width="406" height="36" fill="#000000"/>
+          <text x="1024" y="103" font-size="12.5" font-weight="700" fill="#ffffff">11. Security, Privacy &amp; Safety (Governance)</text>
+          <text class="svg-muted" x="1024" y="138" font-size="10.5" font-weight="700" fill="#222222">Repo Status: PARTIAL (Camera Perm) / DESIGNED</text>
+          <text class="svg-text" x="1024" y="170" font-size="11" fill="#111111">&#8226; Enclave Gate on 10 &#8594; 03/06 raw feeds</text>
+          <text class="svg-text" x="1024" y="198" font-size="11" fill="#111111">&#8226; OCR Quarantine between 06.5 and 07</text>
+          <text class="svg-text" x="1024" y="226" font-size="11" fill="#111111">&#8226; Safety Conflict Blocking on 07 &amp; 09.2</text>
+          <text class="svg-text" x="1024" y="254" font-size="11" fill="#111111">&#8226; VR/Dimming Hazard Interlock on 05 &amp; 01</text>
+          <text class="svg-text" x="1024" y="282" font-size="11" fill="#111111">&#8226; Independent Physical Isolation Verification</text>
+
+          <rect class="svg-panel" x="1006" y="368" width="406" height="270" rx="6" fill="#f4f4f5" stroke="#000000" stroke-width="1.6"/>
+          <rect x="1006" y="368" width="406" height="36" fill="#3f3f46"/>
+          <text x="1024" y="391" font-size="12.5" font-weight="700" fill="#ffffff">12. Developer Ecosystem (Off-Device + Contracts)</text>
+          <text class="svg-muted" x="1024" y="426" font-size="10.5" font-weight="700" fill="#222222">Repo Status: PARTIAL (Contracts/Bridge) / PROPOSED</text>
+          <text class="svg-text" x="1024" y="458" font-size="11" fill="#111111">&#8226; Publishes contracts consumed by 02 &amp; 09.5</text>
+          <text class="svg-text" x="1024" y="486" font-size="11" fill="#111111">&#8226; Feeds CAD/P&amp;IDs to 04 &amp; 08 (via 12.3)</text>
+          <text class="svg-text" x="1024" y="514" font-size="11" fill="#111111">&#8226; Synthetic 6DoF Simulator &amp; Fault Replay</text>
+          <text class="svg-text" x="1024" y="542" font-size="11" fill="#111111">&#8226; Certifies Apps (02) &amp; Connectors (09.5)</text>
+        </g>
+
+        <!-- DEPENDENCY ARROWS -->
+        <path d="M 530 116 L 488 116" fill="none" stroke="#000000" stroke-width="2" marker-end="url(#d-bw)"/>
+        <path d="M 268 152 L 268 182" fill="none" stroke="#000000" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#d-bw)"/>
+        <path d="M 750 182 L 750 152" fill="none" stroke="#000000" stroke-width="2" marker-end="url(#d-bw)"/>
+        <path d="M 635 270 L 635 254" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#d-bw)"/>
+        <path d="M 865 270 L 865 254" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#d-bw)"/>
+        <path d="M 635 358 L 635 342" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#d-bw)"/>
+        <path d="M 530 388 L 470 266" fill="none" stroke="#000000" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#d-bw)"/>
+        <path d="M 1006 208 L 970 208" fill="none" stroke="#000000" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#d-bw)"/>
+      </svg>
+      <div class="ieee-caption"><strong>Fig. 5.</strong> Acyclic module dependency graph isolating the real-time Plane A critical path from asynchronous AI reasoning, resolving circular World Model / Knowledge System dependencies via immutable identifiers, and annotating repository-inspected implementation maturity.</div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  const SUBSYSTEM_MODULES = {
+    '01': { name: '01. SpatialOS Experience Layer', mods: ['01.1 SpatialShellCompositor', '01.2 VolumetricWorkspaceManager', '01.3 AdaptiveModalityPresenter (Approved SOP vs AI Badge)', '01.4 SpatialNotificationAndAlertRouter', '01.5 MultitaskingAndProfileCoordinator'] },
+    '02': { name: '02. Application & Interaction Framework', mods: ['02.1 SpatialApplicationLifecycleManager', '02.2 MultimodalInputFusionEngine', '02.3 SpatialUIComponentToolkit', '02.4 AccessibilityAndErgonomicsAdapter', '02.5 InterAppIntentAndCapabilityBroker'] },
+    '03': { name: '03. Spatial Runtime', mods: ['03.1 SensorFusionOdometryEngine', '03.2 CoordinateFrameHierarchyManager (W_T_S)', '03.3 PersistentSpatialAnchorService', '03.4 RealTimeHitTestAndPhysicsQueryService', '03.5 TrackingRecoveryAndDriftCompensator'] },
+    '04': { name: '04. World Model (Owns Spatial Geometry & Topology)', mods: ['04.1 SpatialEntityGraphStore', '04.2 EnvironmentReconstructionAndMeshStore', '04.3 DigitalTwinAndPartAlignmentRegistry', '04.4 SpatialRelationshipAndTopologyEngine', '04.5 WorldDiffAndSynchronizationEngine'] },
+    '05': { name: '05. Rendering Engine', mods: ['05.1 StereoscopicFrameScheduler (<11–16 ms MTP target)', '05.2 RealityBlendingAndPassThroughCompositor', '05.3 OcclusionAndPhysicalLightingSolver', '05.4 VolumetricAndVectorPanelRenderer', '05.5 ThermalAndPowerAdaptiveQualityScaler'] },
+    '06': { name: '06. Perception Engine (5 Independent Services)', mods: ['06.1 SensorAndDepthProcessingService', '06.2 SceneUnderstandingAndMeshingService', '06.3 ObjectDetectionAndPartPoseService', '06.4 GazeAndHandTrackingService', '06.5 OCRExtractionAndGaugeReaderService (Quarantine in 11)'] },
+    '07': { name: '07. AI Context Engine', mods: ['07.1 MultimodalSpatialContextAssembler', '07.2 MultiTierMemoryOrchestrator', '07.3 PluggableReasoningAndPlannerCore', '07.4 EquipmentInspectionAndRepairAgent (AI vs SOP)', '07.5 ActionVerificationAndSafetyGuardrailGate'] },
+    '08': { name: '08. Information & Knowledge System (Owns SOPs & Assets)', mods: ['08.1 DocumentAndSchematicIngestionPipeline', '08.2 SpatialMarkupAndAnnotationBinder', '08.3 HybridSemanticAndGraphRetriever', '08.4 VersionedKnowledgeAndMediaVault', '08.5 MediaCaptureAndFieldReportGenerator'] },
+    '09': { name: '09. Platform Services', mods: ['09.1 LocalFirstEncryptedStorageService (WAL + Dual-Slot Commit)', '09.2 SpatialSynchronizationAndConflictResolver', '09.3 IdentityRoleAndSessionService', '09.4 CapabilityBrokerAndServiceBus', '09.5 PluginAndExtensionLifecycleHost (SCADA/ERP)'] },
+    'syscore': { name: 'System Core & Resource Management', mods: ['Boot & Init', 'Scheduling Policies', 'Memory Pressure & Eviction', 'CPU/GPU/NPU Budgets', 'Thermal & Power Mgmt', 'Crash Recovery & OTA'] },
+    '10': { name: '10. Device Abstraction Layer (DAL)', mods: ['10.1 HeadsetSensorAcquisitionDriverHost', '10.2 BiometricAndInteractionHardwareBridge', '10.3 DisplayAndOpticsController', '10.4 SpatialAudioOutputRouter', '10.5 ComputeNeuralAndPowerGovernor + CapabilityProfile'] },
+    'baseos': { name: 'Inherited Base OS Foundation', mods: ['Android/AOSP & Linux/RTOS Kernel', 'Virtual Memory MMU & Interrupts', 'Vendor GPU / NPU Drivers', 'Vendor Camera & Display Firmware', 'Inherited OS Services'] },
+    '11': { name: '11. Security, Privacy & Safety (Non-Bypassable)', mods: ['11.1 RawSensorFeedIsolationGate', '11.2 SpatialPrivacyZoneAndRedactionEnforcer', '11.3 PermissionBoundaryAndConsentManager', '11.4 PhysicalSafetyAndLockoutMonitor (Conflict Blocking)', '11.5 TamperEvidentAuditAndComplianceLogger'] },
+    '12': { name: '12. Developer Ecosystem', mods: ['12.1 SpatialOSSDKAndInterfaceContracts', '12.2 HeadsetSimulatorAndSyntheticWorldHarness', '12.3 SpatialAssetAndSchematicAuthoringToolchain', '12.4 DiagnosticProfilerAndTelemetryInspector', '12.5 AppPackagingCertificationAndPluginRegistry'] }
+  };
+
+  function inspectSub(id) {
+    const info = SUBSYSTEM_MODULES[id];
+    if (!info) return;
+    document.getElementById('inspectorTitle').textContent = info.name + ':';
+    document.getElementById('inspectorModules').innerHTML = info.mods.map(m => `<span class="mod-pill">${m}</span>`).join('');
+  }
+
+  function setTheme(theme, btn) {
+    document.querySelectorAll('#themeGroup button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.documentElement.setAttribute('data-theme', theme);
+  }
+
+  function filterPlane(plane, btn) {
+    document.querySelectorAll('#planeFilter button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.plane-node').forEach(el => {
+      if (plane === 'all') el.classList.remove('dimmed');
+      else el.classList.toggle('dimmed', !el.classList.contains(plane));
+    });
+  }
+
+  function setZoom(scale, btn) {
+    document.querySelectorAll('#zoomGroup button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.svg-stage svg').forEach(svg => { svg.style.transform = `scale(${scale})`; });
+  }
+
+  function serializeSVG(svgId) {
+    const svg = document.getElementById(svgId).cloneNode(true);
+    svg.querySelectorAll('.dimmed').forEach(el => el.classList.remove('dimmed'));
+    const serializer = new XMLSerializer();
+    let source = serializer.serializeToString(svg);
+    if (!source.match(/^<svg[^>]+xmlns="http:\/\/www\.w3\.org\/2000\/svg"/)) {
+      source = source.replace(/^<svg/, '<svg xmlns="http://www.w3.org/2000/svg"');
+    }
+    return '<?xml version="1.0" encoding="UTF-8"?>\r\n' + source;
+  }
+
+  function exportSVG(svgId, filename) {
+    const data = serializeSVG(svgId);
+    const blob = new Blob([data], { type: 'image/svg+xml;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  function exportPNG(svgId, filename) {
+    const svgEl = document.getElementById(svgId);
+    const vb = svgEl.viewBox.baseVal;
+    const scale = 3;
+    const canvas = document.createElement('canvas');
+    canvas.width = vb.width * scale; canvas.height = vb.height * scale;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    const img = new Image();
+    const svgBlob = new Blob([serializeSVG(svgId)], { type: 'image/svg+xml;charset=utf-8' });
+    const url = URL.createObjectURL(svgBlob);
+    img.onload = function () {
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      URL.revokeObjectURL(url);
+      const a = document.createElement('a');
+      a.href = canvas.toDataURL('image/png'); a.download = filename;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    };
+    img.src = url;
+  }
+</script>
+</body>
+</html>

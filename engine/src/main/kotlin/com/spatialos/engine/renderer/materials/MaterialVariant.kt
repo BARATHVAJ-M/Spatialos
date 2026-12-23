@@ -1,4 +1,11 @@
-﻿package com.spatialos.engine.renderer.materials
+package com.spatialos.engine.renderer.materials
 
-// Enum: PBR_OPAQUE · PBR_TRANSPARENT · UNLIT · RETICLE
-// TODO: Implement
+/**
+ * Supported PBR and unlit shading variants in the rendering subsystem.
+ */
+enum class MaterialVariant(val assetFileName: String) {
+    PBR_OPAQUE("materials/pbr_opaque.filamat"),
+    PBR_TRANSPARENT("materials/pbr_transparent.filamat"),
+    UNLIT("materials/unlit.filamat"),
+    RETICLE("materials/reticle.filamat")
+}

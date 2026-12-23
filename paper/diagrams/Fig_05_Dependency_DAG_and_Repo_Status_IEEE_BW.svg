@@ -1,0 +1,105 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<svg id="svg-master-5" viewBox="0 0 1440 650" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">
+        <defs>
+          <marker id="d-bw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/></marker>
+        </defs>
+        <rect class="svg-canvas-bg" x="0" y="0" width="1440" height="650" fill="#ffffff"/>
+        <text class="svg-title" x="28" y="34" font-size="18" font-weight="700" fill="#000000">SpatialOS Acyclic Dependency Architecture &amp; Repository-Inspected Status (Rev. 2.1)</text>
+        <text class="svg-muted" x="28" y="54" font-size="11.5" fill="#333333">Critical Plane A Path Has Zero AI Dependencies  |  03/04/08 Cycles Eliminated  |  Static Audit Evidence Only (Runtime Benchmarking Pending)</text>
+
+        <g class="plane-node plane-b">
+          <rect class="svg-subbox" x="48" y="80" width="440" height="72" rx="5" fill="#f4f4f5" stroke="#000000" stroke-width="1.5"/>
+          <text class="svg-title" x="66" y="106" font-size="12.5" font-weight="700" fill="#000000">01. SpatialOS Experience Layer</text>
+          <text class="svg-muted" x="66" y="128" font-size="10.5" fill="#222222">Repo Status: PARTIAL (Handheld UI) / DESIGNED (3D Shell)</text>
+
+          <rect class="svg-subbox" x="530" y="80" width="440" height="72" rx="5" fill="#f4f4f5" stroke="#000000" stroke-width="1.5"/>
+          <text class="svg-title" x="548" y="106" font-size="12.5" font-weight="700" fill="#000000">02. Application &amp; Interaction Framework</text>
+          <text class="svg-muted" x="548" y="128" font-size="10.5" fill="#222222">Repo Status: IMPLEMENTED (Input/Menu) / PROPOSED (Sandbox)</text>
+        </g>
+
+        <!-- MIDDLE LEFT: CRITICAL NON-AI PATH (03 & 05) -->
+        <rect class="svg-panel bw-plane-a" x="48" y="182" width="440" height="236" rx="6" fill="#ffffff" stroke="#000000" stroke-width="2.2"/>
+        <text class="svg-title" x="66" y="206" font-size="11" font-weight="700" fill="#000000">CRITICAL NON-AI PATH (PLANE A — ZERO AI DEPENDENCY)</text>
+
+        <g class="plane-node plane-a">
+          <rect class="svg-subbox" x="66" y="222" width="404" height="76" rx="5" fill="#f4f4f5" stroke="#000000" stroke-width="1.6"/>
+          <text class="svg-title" x="82" y="246" font-size="12" font-weight="700" fill="#000000">05. Rendering Engine</text>
+          <text class="svg-muted" x="82" y="266" font-size="10.5" fill="#222222">Repo Status: IMPLEMENTED (Filament) / PROTOTYPE (Stereo)</text>
+          <text class="svg-title" x="82" y="282" font-size="9.5" font-weight="700" fill="#000000">Never blocks on 07 AI, 08 Vault, or 09.2 Sync</text>
+
+          <rect class="svg-subbox" x="66" y="322" width="404" height="76" rx="5" fill="#f4f4f5" stroke="#000000" stroke-width="1.6"/>
+          <text class="svg-title" x="82" y="346" font-size="12" font-weight="700" fill="#000000">03. Spatial Runtime (Owns anchor_id poses)</text>
+          <text class="svg-muted" x="82" y="366" font-size="10.5" fill="#222222">Repo Status: PARTIAL (ARCore Wrapper) / DESIGNED (5-Level)</text>
+          <text class="svg-title" x="82" y="382" font-size="9.5" font-weight="700" fill="#000000">Provides predicted pose (Plane A) &#8594; 05</text>
+
+          <path d="M 268 322 L 268 298" fill="none" stroke="#000000" stroke-width="2.4" marker-end="url(#d-bw)"/>
+        </g>
+
+        <!-- MIDDLE RIGHT: PERCEPTION, WORLD MODEL, AI, INFO -->
+        <g class="plane-node plane-b">
+          <rect class="svg-subbox bw-plane-c" x="530" y="182" width="440" height="72" rx="5" fill="#ffffff" stroke="#000000" stroke-width="1.4" stroke-dasharray="5,3"/>
+          <text class="svg-title" x="548" y="208" font-size="12" font-weight="700" fill="#000000">07. AI Context Engine (Async Plane C)</text>
+          <text class="svg-muted" x="548" y="228" font-size="10.5" fill="#222222">Repo Status: PROTOTYPE (Static 6-Step) / PROPOSED (LLM/Gate)</text>
+
+          <rect class="svg-subbox" x="530" y="270" width="210" height="72" rx="5" fill="#f4f4f5" stroke="#000000" stroke-width="1.4"/>
+          <text class="svg-title" x="544" y="294" font-size="11.5" font-weight="700" fill="#000000">04. World Model</text>
+          <text class="svg-muted" x="544" y="312" font-size="10" fill="#222222">PARTIAL (SceneGraph)</text>
+          <text class="svg-title" x="544" y="328" font-size="9.5" font-weight="700" fill="#000000">Owns Geometry/Topology</text>
+
+          <rect class="svg-subbox" x="760" y="270" width="210" height="72" rx="5" fill="#ffffff" stroke="#000000" stroke-width="1.4" stroke-dasharray="5,3"/>
+          <text class="svg-title" x="774" y="294" font-size="11.5" font-weight="700" fill="#000000">08. Information Vault</text>
+          <text class="svg-muted" x="774" y="312" font-size="10" fill="#222222">PARTIAL (.glb) / PROPOSED</text>
+          <text class="svg-title" x="774" y="328" font-size="9.5" font-weight="700" fill="#000000">Owns SOPs/Assets (No Cycle)</text>
+
+          <rect class="svg-subbox" x="530" y="358" width="440" height="60" rx="5" fill="#f4f4f5" stroke="#000000" stroke-width="1.4"/>
+          <text class="svg-title" x="548" y="382" font-size="12" font-weight="700" fill="#000000">06. Perception Engine (5 Split Services)</text>
+          <text class="svg-muted" x="548" y="400" font-size="10.5" fill="#222222">Repo Status: PARTIAL (MediaPipe Hands) / PROTOTYPE (Depth/Seg Stubs)</text>
+        </g>
+
+        <!-- SHARED FOUNDATION: 09, SYSTEM CORE, 10 DAL, BASE OS -->
+        <g class="plane-node plane-c">
+          <rect class="svg-subbox" x="48" y="440" width="922" height="44" rx="5" fill="#e4e4e7" stroke="#000000" stroke-width="1.4"/>
+          <text class="svg-title" x="509" y="467" font-size="12" font-weight="700" fill="#000000" text-anchor="middle">09. Platform Services (QoS Bus, WAL+Dual-Slot, Sync, SCADA Bridge) — PROTOTYPE (Logger/Sync Stub) / PROPOSED</text>
+
+          <rect class="svg-subbox" x="48" y="496" width="922" height="44" rx="5" fill="#ffffff" stroke="#000000" stroke-width="1.8"/>
+          <text class="svg-title" x="509" y="522" font-size="12" font-weight="700" fill="#000000" text-anchor="middle">System Core &amp; Resource Management (Scheduling, CPU/GPU/NPU Budgets, Thermal, Recovery) — Status: DESIGNED</text>
+
+          <rect class="svg-subbox" x="48" y="552" width="922" height="44" rx="5" fill="#f4f4f5" stroke="#000000" stroke-width="1.4"/>
+          <text class="svg-title" x="509" y="578" font-size="12" font-weight="700" fill="#000000" text-anchor="middle">10. Device Abstraction Layer (DAL) — PARTIAL (ARCore/Vulkan) / PROTOTYPE (OpenXR Stub)</text>
+
+          <rect x="48" y="606" width="922" height="32" rx="4" fill="#000000"/>
+          <text x="509" y="626" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">Inherited Base OS &amp; Kernel (Android/AOSP, Linux/RTOS + Vendor Drivers) — Status: EXTERNAL DEPENDENCY</text>
+        </g>
+
+        <!-- RIGHT GOVERNANCE & ECOSYSTEM -->
+        <g class="plane-node gov">
+          <rect class="svg-panel bw-plane-gov" x="1006" y="80" width="406" height="270" rx="6" fill="#ffffff" stroke="#000000" stroke-width="2.2"/>
+          <rect x="1006" y="80" width="406" height="36" fill="#000000"/>
+          <text x="1024" y="103" font-size="12.5" font-weight="700" fill="#ffffff">11. Security, Privacy &amp; Safety (Governance)</text>
+          <text class="svg-muted" x="1024" y="138" font-size="10.5" font-weight="700" fill="#222222">Repo Status: PARTIAL (Camera Perm) / DESIGNED</text>
+          <text class="svg-text" x="1024" y="170" font-size="11" fill="#111111">&#8226; Enclave Gate on 10 &#8594; 03/06 raw feeds</text>
+          <text class="svg-text" x="1024" y="198" font-size="11" fill="#111111">&#8226; OCR Quarantine between 06.5 and 07</text>
+          <text class="svg-text" x="1024" y="226" font-size="11" fill="#111111">&#8226; Safety Conflict Blocking on 07 &amp; 09.2</text>
+          <text class="svg-text" x="1024" y="254" font-size="11" fill="#111111">&#8226; VR/Dimming Hazard Interlock on 05 &amp; 01</text>
+          <text class="svg-text" x="1024" y="282" font-size="11" fill="#111111">&#8226; Independent Physical Isolation Verification</text>
+
+          <rect class="svg-panel" x="1006" y="368" width="406" height="270" rx="6" fill="#f4f4f5" stroke="#000000" stroke-width="1.6"/>
+          <rect x="1006" y="368" width="406" height="36" fill="#3f3f46"/>
+          <text x="1024" y="391" font-size="12.5" font-weight="700" fill="#ffffff">12. Developer Ecosystem (Off-Device + Contracts)</text>
+          <text class="svg-muted" x="1024" y="426" font-size="10.5" font-weight="700" fill="#222222">Repo Status: PARTIAL (Contracts/Bridge) / PROPOSED</text>
+          <text class="svg-text" x="1024" y="458" font-size="11" fill="#111111">&#8226; Publishes contracts consumed by 02 &amp; 09.5</text>
+          <text class="svg-text" x="1024" y="486" font-size="11" fill="#111111">&#8226; Feeds CAD/P&amp;IDs to 04 &amp; 08 (via 12.3)</text>
+          <text class="svg-text" x="1024" y="514" font-size="11" fill="#111111">&#8226; Synthetic 6DoF Simulator &amp; Fault Replay</text>
+          <text class="svg-text" x="1024" y="542" font-size="11" fill="#111111">&#8226; Certifies Apps (02) &amp; Connectors (09.5)</text>
+        </g>
+
+        <!-- DEPENDENCY ARROWS -->
+        <path d="M 530 116 L 488 116" fill="none" stroke="#000000" stroke-width="2" marker-end="url(#d-bw)"/>
+        <path d="M 268 152 L 268 182" fill="none" stroke="#000000" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#d-bw)"/>
+        <path d="M 750 182 L 750 152" fill="none" stroke="#000000" stroke-width="2" marker-end="url(#d-bw)"/>
+        <path d="M 635 270 L 635 254" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#d-bw)"/>
+        <path d="M 865 270 L 865 254" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#d-bw)"/>
+        <path d="M 635 358 L 635 342" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#d-bw)"/>
+        <path d="M 530 388 L 470 266" fill="none" stroke="#000000" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#d-bw)"/>
+        <path d="M 1006 208 L 970 208" fill="none" stroke="#000000" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#d-bw)"/>
+      </svg>

@@ -1,4 +1,10 @@
-﻿package com.spatialos.engine.platform.permissions
+package com.spatialos.engine.platform.permissions
 
-// Data class: granted, denied, shouldShowRationale
-// TODO: Implement
+/**
+ * Android runtime permission status representation.
+ */
+sealed class PermissionState {
+    object Granted : PermissionState()
+    object Denied : PermissionState()
+    object NeedsRationale : PermissionState()
+}

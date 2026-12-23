@@ -1,0 +1,92 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<svg id="svg-master-3" viewBox="0 0 1440 640" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">
+        <defs>
+          <marker id="p3-bw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/></marker>
+        </defs>
+        <rect class="svg-canvas-bg" x="0" y="0" width="1440" height="640" fill="#ffffff"/>
+        <text class="svg-title" x="28" y="34" font-size="18" font-weight="700" fill="#000000">5-Level Coordinate Transform Chain &amp; 4-Tier Memory / Safety Blocking (Rev. 2.1)</text>
+        <text class="svg-muted" x="28" y="54" font-size="11.5" fill="#333333">Column-Vector SE(3):  W_T_S(t) = W_T_A &#183; A_T_L(t) &#183; L_T_B(t) &#183; B_T_S   |   Right-Handed Metric (+X Right, +Y Up, -Z Forward, Meters, Unit Quaternions)</text>
+
+        <rect class="svg-panel" x="28" y="74" width="540" height="544" rx="6" fill="#f4f4f5" stroke="#000000" stroke-width="1.6"/>
+        <text class="svg-title" x="48" y="102" font-size="13.5" font-weight="700" fill="#000000">A. Canonical 5-Level Transform Chain (Right &#8594; Left Frame)</text>
+
+        <g class="plane-node plane-a">
+          <rect class="svg-subbox" x="48" y="120" width="500" height="64" rx="5" fill="#ffffff" stroke="#000000" stroke-width="1.8"/>
+          <text class="svg-title" x="64" y="144" font-size="11.5" font-weight="700" fill="#000000">Level 0: Sensor Frame (S) — B_T_S (Fixed Extrinsic)</text>
+          <text class="svg-muted" x="64" y="164" font-size="10.5" fill="#333333">Calibrated rigid transform + monotonic ns hardware timestamp.</text>
+        </g>
+        <path d="M 298 184 L 298 202" fill="none" stroke="#000000" stroke-width="2" marker-end="url(#p3-bw)"/>
+
+        <g class="plane-node plane-a">
+          <rect class="svg-subbox" x="48" y="204" width="500" height="64" rx="5" fill="#ffffff" stroke="#000000" stroke-width="1.8"/>
+          <text class="svg-title" x="64" y="228" font-size="11.5" font-weight="700" fill="#000000">Level 1: Headset Body Frame (B) — L_T_B(t) (90–240 Hz)</text>
+          <text class="svg-muted" x="64" y="248" font-size="10.5" fill="#333333">Exit-pupil midpoint; carries propagated 6x6 pose covariance &#931;(t).</text>
+        </g>
+        <path d="M 298 268 L 298 286" fill="none" stroke="#000000" stroke-width="2" marker-end="url(#p3-bw)"/>
+
+        <g class="plane-node plane-a">
+          <rect class="svg-subbox" x="48" y="288" width="500" height="68" rx="5" fill="#ffffff" stroke="#000000" stroke-width="1.8"/>
+          <text class="svg-title" x="64" y="312" font-size="11.5" font-weight="700" fill="#000000">Level 2: Local Odometry Frame (L) — A_T_L(t) (Smooth)</text>
+          <text class="svg-muted" x="64" y="332" font-size="10.5" fill="#333333">05 scans here; TrackingLost freezes anchors &amp; gates Inv. 1/2.</text>
+        </g>
+        <path d="M 298 356 L 298 380" fill="none" stroke="#000000" stroke-width="2" marker-end="url(#p3-bw)"/>
+        <text class="svg-title" x="312" y="373" font-size="10" font-weight="700" fill="#000000">Slew-Rate-Limited Relocalization (03.5)</text>
+
+        <g class="plane-node plane-b">
+          <rect class="svg-subbox" x="48" y="382" width="500" height="66" rx="5" fill="#ffffff" stroke="#000000" stroke-width="1.4"/>
+          <text class="svg-title" x="64" y="406" font-size="11.5" font-weight="700" fill="#000000">Level 3: Persistent Anchor Frame (A) — W_T_A</text>
+          <text class="svg-muted" x="64" y="426" font-size="10.5" fill="#333333">Owned by 03; referenced by 04 Twins &amp; 08 Markups via anchor_id.</text>
+        </g>
+        <path d="M 298 448 L 298 470" fill="none" stroke="#000000" stroke-width="2" marker-end="url(#p3-bw)"/>
+
+        <g class="plane-node plane-c">
+          <rect class="svg-subbox" x="48" y="472" width="500" height="130" rx="5" fill="#ffffff" stroke="#333333" stroke-width="1.4" stroke-dasharray="5,3"/>
+          <text class="svg-title" x="64" y="496" font-size="11.5" font-weight="700" fill="#000000">Level 4: Facility World Frame (W) — Multi-Device Alignment</text>
+          <text class="svg-muted" x="64" y="516" font-size="10.5" fill="#333333">Shared facility origin; headsets agree by aligning local anchors</text>
+          <text class="svg-muted" x="64" y="532" font-size="10.5" fill="#333333">against FacilityWorldFrame descriptors (04.5).</text>
+          <text class="svg-title" x="64" y="560" font-size="11" font-weight="700" fill="#000000">W_T_S(t) = W_T_A &#183; A_T_L(t) &#183; L_T_B(t) &#183; B_T_S</text>
+          <text class="svg-muted" x="64" y="580" font-size="10" fill="#333333">Statistical gating via &#931;(t) replaces arbitrary cutoff constants.</text>
+        </g>
+
+        <rect class="svg-panel" x="592" y="74" width="820" height="544" rx="6" fill="#f4f4f5" stroke="#000000" stroke-width="1.6"/>
+        <text class="svg-title" x="612" y="102" font-size="13.5" font-weight="700" fill="#000000">B. Single-Owner 4-Tier Memory, Provenance Promotion &amp; Safety Blocking</text>
+
+        <g class="plane-node plane-c">
+          <rect class="svg-subbox" x="612" y="120" width="376" height="122" rx="5" fill="#ffffff" stroke="#000000" stroke-width="1.3" stroke-dasharray="4,3"/>
+          <text class="svg-title" x="628" y="144" font-size="11.5" font-weight="700" fill="#000000">Tier 1: Working &amp; Episodic Memory (07.2)</text>
+          <text class="svg-muted" x="628" y="164" font-size="10.5" fill="#333333">&#8226; Volatile traces w/ timestamp &amp; covariance &#931;</text>
+          <text class="svg-muted" x="628" y="182" font-size="10.5" fill="#333333">&#8226; UntrustedEnvironmentalText provenance</text>
+          <text class="svg-title" x="628" y="200" font-size="10.5" font-weight="700" fill="#000000">&#8226; Never silently promoted to Tier 2 or Tier 4</text>
+
+          <rect class="svg-subbox" x="1012" y="120" width="380" height="122" rx="5" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+          <text class="svg-title" x="1028" y="144" font-size="11.5" font-weight="700" fill="#000000">Tier 2: Semantic World Graph (04 Owner)</text>
+          <text class="svg-muted" x="1028" y="164" font-size="10.5" fill="#333333">&#8226; 04 owns LOD mesh, CAD geometry &amp; topology</text>
+          <text class="svg-muted" x="1028" y="182" font-size="10.5" fill="#333333">&#8226; Candidate objects need verification to promote</text>
+          <text class="svg-muted" x="1028" y="200" font-size="10.5" fill="#333333">&#8226; References 08 manuals via immutable IDs</text>
+
+          <rect class="svg-subbox" x="612" y="262" width="376" height="126" rx="5" fill="#ffffff" stroke="#000000" stroke-width="1.8"/>
+          <text class="svg-title" x="628" y="286" font-size="11.5" font-weight="700" fill="#000000">Tier 3: Procedural Workflow DAG (07.2 + 11.4)</text>
+          <text class="svg-muted" x="628" y="306" font-size="10.5" fill="#333333">&#8226; Step cursor, measurements &amp; revision IDs</text>
+          <text class="svg-muted" x="628" y="324" font-size="10.5" fill="#333333">&#8226; Append-Only WAL + Dual-Slot Commit (09.1)</text>
+          <text class="svg-title" x="628" y="342" font-size="10.5" font-weight="700" fill="#000000">&#8226; Proves record integrity, NOT physical safety</text>
+
+          <rect class="svg-subbox" x="1012" y="262" width="380" height="126" rx="5" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+          <text class="svg-title" x="1028" y="286" font-size="11.5" font-weight="700" fill="#000000">Tier 4: Knowledge Vault (08 Owner)</text>
+          <text class="svg-muted" x="1028" y="306" font-size="10.5" fill="#333333">&#8226; 08 owns Asset Registry, SOPs, P&amp;IDs, Markups</text>
+          <text class="svg-muted" x="1028" y="324" font-size="10.5" fill="#333333">&#8226; Authoritative revision verified before display</text>
+          <text class="svg-muted" x="1028" y="342" font-size="10.5" fill="#333333">&#8226; Read-Only PLC/SCADA stays in External Owner</text>
+        </g>
+
+        <g class="plane-node gov">
+          <rect class="svg-subbox" x="612" y="418" width="780" height="184" rx="5" fill="#e4e4e7" stroke="#000000" stroke-width="2"/>
+          <text class="svg-title" x="630" y="444" font-size="12" font-weight="700" fill="#000000">Separated WAL + Dual-Slot Commit (09.1) + Deterministic Safety Blocking (11.4)</text>
+          <text class="svg-text" x="630" y="472" font-size="10.5" font-weight="700" fill="#000000">&#8226; Safety Conflicts BLOCK Operation: Conflicting SOP revisions or lockout tags halt execution</text>
+          <text class="svg-text" x="642" y="490" font-size="10.5" fill="#222222">and require authoritative resolution—never auto-merged by LWW or confidence thresholds.</text>
+          <text class="svg-text" x="630" y="516" font-size="10.5" fill="#111111">&#8226; Append-Only WAL (transaction journal) vs. Dual-Slot Commit (power-loss safe slot swap).</text>
+          <text class="svg-text" x="630" y="542" font-size="10.5" fill="#111111">&#8226; Independent Physical Verification: Operator + industrial controls verify physical energy isolation.</text>
+          <text class="svg-muted" x="630" y="572" font-size="10" font-weight="700" fill="#222222">Offline Sync Queue (Online &#8596; Degraded &#8596; Air-Gapped) | Hash-Chained Audit Ledger (11.5)</text>
+        </g>
+
+        <path d="M 800 388 L 800 418" fill="none" stroke="#000000" stroke-width="2" marker-end="url(#p3-bw)"/>
+        <path d="M 1202 388 L 1202 418" fill="none" stroke="#000000" stroke-width="2" marker-end="url(#p3-bw)"/>
+      </svg>

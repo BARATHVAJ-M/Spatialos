@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SpatialOS</string>
+    <string name="title_copilot">Spatial Mechanic Co-Pilot</string>
+    <string name="title_car_engine">Car Powertrain &amp; Engine</string>
+    <string name="subtitle_copilot">3D Interactive Disassembly Guide</string>
+    <string name="mode_handheld">Handheld AR</string>
+    <string name="mode_stereo">Stereo Visor</string>
+    <string name="btn_next">Next Step</string>
+    <string name="btn_prev">Previous</string>
+    <string name="btn_explode">Explode</string>
+    <string name="btn_collapse">Collapse</string>
+    <string name="status_searching">Scanning room floor…</string>
+    <string name="status_tracking">Floor Locked · 60 FPS</string>
+</resources>

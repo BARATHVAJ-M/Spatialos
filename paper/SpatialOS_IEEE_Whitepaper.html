@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpatialOS: A Proposed Modular Operating System Architecture for Spatial Computing and Mixed-Reality Applications</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 13mm 12mm 14mm 12mm;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 9pt;
+      line-height: 1.34;
+      color: #000000;
+      background: #e5e7eb;
+      margin: 0;
+      padding: 20px 0;
+    }
+
+    .toolbar {
+      font-family: Arial, Helvetica, sans-serif;
+      width: 210mm;
+      margin: 0 auto 12px auto;
+      background: #ffffff;
+      border: 1px solid #000000;
+      padding: 8px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+    }
+
+    .toolbar button {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: #000000;
+      color: #ffffff;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+
+    .paper-sheet {
+      width: 210mm;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 15mm 13mm 16mm 13mm;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.14);
+    }
+
+    /* IEEE Full-Width Header */
+    .paper-header {
+      text-align: center;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #000000;
+    }
+
+    h1.paper-title {
+      font-size: 19pt;
+      font-weight: 700;
+      line-height: 1.18;
+      margin: 0 0 8px 0;
+      color: #000000;
+    }
+
+    .authors {
+      font-size: 10pt;
+      font-weight: 400;
+      margin: 0 0 2px 0;
+    }
+
+    .affiliation {
+      font-size: 8.5pt;
+      font-style: italic;
+      color: #1f2937;
+      margin: 0 0 10px 0;
+    }
+
+    .abstract-block {
+      text-align: justify;
+      font-size: 8.6pt;
+      line-height: 1.32;
+      margin: 0 0 6px 0;
+    }
+
+    .keywords-block {
+      text-align: justify;
+      font-size: 8.6pt;
+      line-height: 1.3;
+      margin: 0;
+    }
+
+    /* Two-column IEEE body */
+    .ieee-body {
+      column-count: 2;
+      column-gap: 5.5mm;
+      text-align: justify;
+      column-fill: balance;
+    }
+
+    h2.sec {
+      font-size: 9.8pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      text-align: center;
+      letter-spacing: 0.03em;
+      margin: 9px 0 4px 0;
+      border-bottom: 0.75px solid #000000;
+      padding-bottom: 2px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    h3.subsec {
+      font-size: 9pt;
+      font-weight: 700;
+      font-style: italic;
+      margin: 6px 0 2.5px 0;
+      break-inside: avoid;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    p {
+      margin: 0 0 5px 0;
+      text-indent: 1.1em;
+    }
+
+    p.noindent {
+      text-indent: 0;
+    }
+
+    ul, ol {
+      margin: 3px 0 6px 0;
+      padding-left: 15px;
+    }
+
+    li {
+      margin-bottom: 2.5px;
+    }
+
+    code {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 8pt;
+    }
+
+    /* Equation row */
+    .eq-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 6px 0;
+      padding: 4px 6px;
+      background: #fafafa;
+      border-top: 0.5px solid #d1d5db;
+      border-bottom: 0.5px solid #d1d5db;
+      break-inside: avoid;
+    }
+
+    .eq-math {
+      flex: 1;
+      text-align: center;
+      font-size: 9.5pt;
+    }
+
+    .eq-num {
+      font-size: 8.5pt;
+      padding-left: 8px;
+    }
+
+    /* Full-width spans for figures and wide tables */
+    .span-all {
+      column-span: all;
+      margin: 6px 0 8px 0;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    figure.ieee-fig {
+      border: 0.75px solid #111827;
+      background: #ffffff;
+      padding: 5px 7px;
+      text-align: center;
+    }
+
+    figure.ieee-fig img {
+      width: 100%;
+      max-height: 155mm;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+    }
+
+    figcaption {
+      font-size: 7.9pt;
+      line-height: 1.25;
+      text-align: justify;
+      margin-top: 4px;
+      color: #000000;
+    }
+
+    figcaption strong {
+      font-weight: 700;
+    }
+
+    /* Authentic IEEE Booktabs Tables */
+    .table-wrap {
+      break-inside: avoid;
+      page-break-inside: avoid;
+      margin: 4px 0 6px 0;
+    }
+
+    .table-title {
+      font-size: 7.6pt;
+      font-weight: 700;
+      text-align: center;
+      text-transform: uppercase;
+      margin-bottom: 2.5px;
+      line-height: 1.22;
+    }
+
+    table.ieee-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: 1.5px solid #000000;
+      border-bottom: 1.5px solid #000000;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 7.1pt;
+      line-height: 1.2;
+      text-align: left;
+    }
+
+    table.ieee-table thead th {
+      border-bottom: 1px solid #000000;
+      padding: 3px 4.5px;
+      font-weight: 700;
+      background: #f3f4f6;
+      vertical-align: bottom;
+    }
+
+    table.ieee-table tbody td {
+      padding: 2.8px 4.5px;
+      border-bottom: 0.5px solid #d1d5db;
+      vertical-align: top;
+    }
+
+    table.ieee-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    ol.refs {
+      font-size: 7.5pt;
+      line-height: 1.22;
+      padding-left: 16px;
+      text-align: left;
+    }
+
+    ol.refs li {
+      margin-bottom: 2px;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .toolbar {
+        display: none !important;
+      }
+      .paper-sheet {
+        width: auto;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <span><strong>SpatialOS IEEE Whitepaper (Rev. 2.1)</strong> — Two-Column A4 IEEE Format with 5 Embedded B&amp;W Figures &amp; 10 Tables</span>
+    <button onclick="window.print()">Print / Save IEEE PDF</button>
+  </div>
+
+  <div class="paper-sheet">
+    <header class="paper-header">
+      <h1 class="paper-title">SpatialOS: A Proposed Modular Operating System Architecture for Spatial Computing and Mixed-Reality Applications</h1>
+      <div class="authors">[Author Name(s) &mdash; Submitting Author Block]</div>
+      <div class="affiliation">[Department / Spatial Computing &amp; Systems Research Group] &middot; Contact: [author@institution.edu] &middot; Architecture Revision 2.1 (Frozen)</div>
+
+      <p class="abstract-block">
+        <strong><em>Abstract&mdash;</em></strong>General-purpose mobile and desktop operating systems organize computation around isolated 2D windows, best-effort thread schedulers, and hardware-specific APIs that are poorly suited to sustained, safety-critical spatial computing on head-worn Extended Reality (XR) headsets. Meanwhile, current monolithic XR applications repeatedly re-implement camera pipelines, visual-inertial tracking, 3D scene rendering, and ad-hoc AI assistants without shared metric world persistence or deterministic physical safety guarantees. To address this gap, we present <strong>SpatialOS</strong>, a proposed modular operating system architecture unified across 12 functional subsystems, an explicit <strong>System Core and Resource Management</strong> layer, and a capability-driven <strong>Device Abstraction Layer (DAL)</strong> sitting above an inherited Linux/Android host foundation. SpatialOS decouples asynchronous AI reasoning and knowledge retrieval (<em>Plane C</em>) from near-real-time perception (<em>Plane B</em>) and deadline-targeted pose prediction and stereoscopic scanout (<em>Plane A</em>), while formalizing a five-level right-handed metric coordinate transformation chain and a four-tier memory hierarchy with strict provenance promotion rules. We validate the architecture through an industrial equipment inspection and guided repair workflow integrating read-only SCADA/PLC telemetry, authoritative procedure revision checks, non-overridable safety conflict blocking, and independent physical energy-isolation verification, alongside a transparent static audit of our preliminary Android/Kotlin and Unity prototypes.
+      </p>
+      <p class="keywords-block">
+        <strong><em>Index Terms&mdash;</em></strong>Spatial Computing, Extended Reality Operating System, Visual-Inertial Odometry, Hardware Abstraction Layer, Multi-Tier Spatial Memory, Contextual AI Safety, Industrial Mixed Reality.
+      </p>
+    </header>
+
+    <div class="ieee-body">
+
+      <!-- SECTION I -->
+      <h2 class="sec">I. Introduction, Related Work &amp; Gap</h2>
+
+      <h3 class="subsec">A. Context &amp; Motivation</h3>
+      <p class="noindent">Spatial computing merges real-world environmental sensing, physically grounded 3D graphics across the Reality-Virtuality Continuum [1], and contextual artificial intelligence within head-worn computing devices. Across industrial maintenance, pipe-manifold diagnostics, electrical switchgear servicing, aerospace assembly, and multi-user engineering design, operators require hands-free, metric-aligned spatial overlays anchored to physical equipment rather than flat 2D viewers. Rather than building fragmented applications for each vertical&mdash;separate AR engines for education, industrial repair, and digital twins&mdash;SpatialOS proposes a shared modular operating platform on top of which third-party apps and enterprise connectors execute using common spatial, rendering, memory, and safety foundations.</p>
+
+      <h3 class="subsec">B. Related Work</h3>
+      <p>Contemporary XR software falls into three categories: (1) <em>Portable Runtime &amp; Interchange Standards</em> such as Khronos OpenXR 1.1 [2], W3C WebXR [3], and Alliance for OpenUSD Core Specification 1.0 [4], which standardize frame submission, browser XR sessions, and hierarchical 3D scene composition, respectively, but do not define an OS process/resource core or safety-gated AI context manager; (2) <em>Visual-Inertial &amp; Perception Libraries</em> including VINS-Mono [5], ORB-SLAM3 [6], and MediaPipe Hands [7], which solve state estimation and landmark detection cleanly yet lack hardware-enforced sensor enclaves and cross-plane scanout isolation; and (3) <em>Proprietary Headset Shells &amp; Monolithic Mobile AR Apps</em>, which either lock capabilities to a single headset vendor or suffer from non-deterministic general-purpose OS thread contention.</p>
+
+      <h3 class="subsec">C. Research Gap &amp; Design Requirements</h3>
+      <p>Four critical architectural gaps persist in existing systems: (G1) heavy retrieval-augmented generation (RAG) [8] or vision-language inference running in the same scheduling domain as tracking induces visual frame jitter; (G2) conflating transient camera observations with authoritative facility CAD and procedural records causes inconsistent truth and loop-closure snapping; (G3) indirect prompt injection [9] from scanned labels, perceptual aliasing across identical valves, or conflicting maintenance revisions pose severe industrial safety hazards [10], [11]; and (G4) assuming fixed hardware configurations (depth, eye gaze, dimming optics) prevents cross-headset portability. SpatialOS establishes five core requirements: <strong>R1</strong> execution-plane isolation; <strong>R2</strong> formal metric transforms with covariance tracking; <strong>R3</strong> hardware capability discovery; <strong>R4</strong> non-bypassable enclaves and safety blocking; and <strong>R5</strong> an Android/AOSP-compatible incremental path toward a dedicated XR host platform.</p>
+
+      <!-- SECTION II -->
+      <h2 class="sec">II. Theoretical Foundations &amp; Core Models</h2>
+
+      <h3 class="subsec">A. Six Timing Metrics &amp; Execution Planes</h3>
+      <p class="noindent">Rather than conflating raw sensor cadences with display frame periods (e.g., 11.11 ms at 90 Hz) or promising hard real-time guarantees on general-purpose mobile OSes, SpatialOS independently specifies six metrics: (1) <em>IMU Sampling Rate</em> (400&ndash;1000 Hz); (2) <em>Camera Frame Rate</em> (30&ndash;120 Hz); (3) <em>Pose-Estimation Rate</em> (30&ndash;90 Hz keyframe/VIO updates); (4) <em>Pose-Prediction Rate</em> (90&ndash;240 Hz extrapolation); (5) <em>Rendering Rate</em> (72&ndash;120 Hz scaled thermally); and (6) <em>Display Refresh Rate</em> (72&ndash;120 Hz). End-to-End Motion-to-Photon (MTP) spans physical motion, sampling, hardware timestamping, pose estimation/prediction, rendering/reprojection, display submission, and pixel response [12]. On dedicated XR silicon, <strong>&lt; 11&ndash;16 ms MTP is a design target budget&mdash;not yet a demonstrated runtime result</strong>&mdash;while general-purpose Android hosts operate on best-effort latency budgets (TABLE I).</p>
+
+      <div class="table-wrap span-all">
+        <div class="table-title">TABLE I. SpatialOS Execution Planes, Transport Mechanisms, and Target Latency Budgets</div>
+        <table class="ieee-table">
+          <thead>
+            <tr>
+              <th style="width:12%">Plane</th>
+              <th style="width:31%">Operational Scope</th>
+              <th style="width:23%">Timing &amp; Scheduling Class</th>
+              <th style="width:18%">Transport</th>
+              <th style="width:16%">Forbidden Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Plane A</strong></td>
+              <td>Pose prediction (<code>03</code>), stereo reprojection/scanout (<code>05</code>), display/shutter watchdog (<code>10</code>)</td>
+              <td><strong>Deadline-Target</strong> (XR silicon); &lt;11&ndash;16 ms MTP <em>design budget</em></td>
+              <td>Lock-free SPSC shared-memory ring buffers</td>
+              <td>Heap alloc, flash I/O, sockets, LLM inference</td>
+            </tr>
+            <tr>
+              <td><strong>Plane A/B</strong></td>
+              <td>Dynamic occlusion masks (<code>06&rarr;05</code>), slew deltas (<code>03&rarr;05</code>), UI layouts (<code>01&rarr;05</code>)</td>
+              <td>1&ndash;5 ms snapshot transfer window</td>
+              <td>Double/triple atomic snapshot buffers</td>
+              <td>Blocking mutexes, unbounded queues</td>
+            </tr>
+            <tr>
+              <td><strong>Plane B (Fast)</strong></td>
+              <td>Hand/gaze fast paths (<code>06.4</code>), dynamic depth masks (<code>06.1</code>), multimodal fusion (<code>02.2</code>)</td>
+              <td><strong>Soft-Deadline Reactive</strong> (&le;16&ndash;33 ms soft target)</td>
+              <td>Priority QoS broker bus (<code>09.4</code>)</td>
+              <td>Blocking network calls, unredacted raw export</td>
+            </tr>
+            <tr>
+              <td><strong>Plane B (Async)</strong></td>
+              <td>Dense meshing (<code>06.2</code>), 6DoF sub-part alignment (<code>06.3</code>), OCR/gauges (<code>06.5</code>), graph (<code>04</code>)</td>
+              <td><strong>Decoupled Async Best-Effort</strong> (2&ndash;30 Hz bounded shedding)</td>
+              <td>Async priority queues</td>
+              <td>Stalling Plane A or Fast Plane B</td>
+            </tr>
+            <tr>
+              <td><strong>Plane C</strong></td>
+              <td>AI context &amp; planning (<code>07</code>), SOP/P&amp;ID RAG (<code>08</code>), WAL/Dual-Slot (<code>09</code>), SCADA (RO)</td>
+              <td>50 ms+ (<em>illustrative async category, not bounded AI SLA</em>)</td>
+              <td>Cancellable async pools w/ backpressure</td>
+              <td>Direct scanout or hardware access</td>
+            </tr>
+            <tr>
+              <td><strong>Governance</strong></td>
+              <td>Raw enclaves (<code>11.1</code>), redaction (<code>11.2</code>), conflict/lockout block (<code>11.4</code>), audit (<code>11.5</code>)</td>
+              <td>Inline hardware/policy gates + durable async audit</td>
+              <td>Enclave DMA &amp; deterministic interlocks</td>
+              <td>Any AI or plugin bypass</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="subsec">B. Canonical Five-Level Coordinate Mathematics</h3>
+      <p class="noindent">All SpatialOS transforms obey a <strong>Right-Handed Metric Convention</strong> (+X Right, +Y Up, -Z Forward, in meters) with <em>SE</em>(3) rigid transformations and unit quaternion orientations synchronized to monotonic nanosecond hardware timestamps from <code>10.1</code>. Adopting standard column-vector notation, where <sup>A</sup><b>T</b><sub>B</sub> maps points from frame <em>B</em> into frame <em>A</em>:</p>
+
+      <div class="eq-row">
+        <div class="eq-math"><sup>W</sup><b>T</b><sub>S</sub>(<i>t</i>) = <sup>W</sup><b>T</b><sub>A</sub> &middot; <sup>A</sup><b>T</b><sub>L</sub>(<i>t</i>) &middot; <sup>L</sup><b>T</b><sub>B</sub>(<i>t</i>) &middot; <sup>B</sup><b>T</b><sub>S</sub></div>
+        <div class="eq-num">(1)</div>
+      </div>
+
+      <p class="noindent">Here <em>S</em> denotes the fixed factory-calibrated <code>SensorFrame</code>; <em>B</em> is the <code>HeadsetBodyFrame</code> (optical exit-pupil midpoint carrying propagated 6&times;6 covariance &Sigma;(<i>t</i>)); <em>L</em> is the smooth gravity-aligned <code>LocalOdometryFrame</code> where <code>05</code> executes scanout so loop closures never cause visual snapping; <em>A</em> is the <code>PersistentAnchorFrame</code> updated cleanly via slew-rate-limited drift filtering (<code>03.5</code>); and <em>W</em> is the shared <code>FacilityWorldFrame</code>. Upon entering <code>TrackingLost</code>, <code>03.5</code> freezes anchored visuals, Safety Invariant 1 opens optical pass-through/dimming, and Invariant 2 suppresses precision 3D repair vectors until relocalization brings &Sigma;(<i>t</i>) within calibrated statistical bounds. Multi-headset alignment resolves <sup>W</sup><b>T</b><sub>A</sub> via shared descriptor registration (<code>04.5</code>).</p>
+
+      <div class="table-wrap">
+        <div class="table-title">TABLE II. Canonical Spatial Primitives &amp; Ownership</div>
+        <table class="ieee-table">
+          <thead>
+            <tr>
+              <th>Primitive</th>
+              <th>Owner</th>
+              <th>Authoritative Schema Keys</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>World</strong></td><td><code>04</code></td><td><code>world_id</code>, origin <em>W</em>, privacy polygons, LOD tiles</td></tr>
+            <tr><td><strong>Entity</strong></td><td><code>04</code> / <code>08</code>*</td><td><code>entity_id</code>, <code>anchor_id</code>, CAD ref (*<code>asset_id</code> in <code>08</code>)</td></tr>
+            <tr><td><strong>Anchor</strong></td><td><code>03</code></td><td><code>anchor_id</code>, <sup>W</sup><b>T</b><sub>A</sub>, cov &Sigma;, feature descriptors</td></tr>
+            <tr><td><strong>Relation</strong></td><td><code>04.4</code></td><td><code>feeds_fluid_to</code>, <code>electrically_isolates</code>, <code>annotated_by</code></td></tr>
+            <tr><td><strong>Context</strong></td><td><code>07.1</code></td><td>Role, trusted SOP ref, <code>UntrustedEnvText</code> packet</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- SECTION III -->
+      <h2 class="sec">III. System Architecture &amp; Hardware Layer</h2>
+
+      <h3 class="subsec">A. Full-Stack Layer Boundaries &amp; Deployment Strategy</h3>
+      <p class="noindent">Fig. 1 preserves the 12 canonical SpatialOS subsystems (<code>01</code>&ndash;<code>12</code>) while explicitly resolving missing OS responsibilities via a strict four-layer base boundary (TABLE III): <strong>09 Platform Services</strong> manages storage, networking, identity, and synchronization; <strong>System Core &amp; Resource Management</strong> enforces scheduling policies, memory pressure eviction, CPU/GPU/NPU budgets, thermal/power governance, crash recovery, and atomic OTA updates; <strong>10 DAL</strong> handles capability discovery and standardized hardware contracts; and the <strong>Base OS Foundation</strong> encapsulates the inherited Linux/Android kernel, drivers, and firmware. SpatialOS initially executes as an Android/AOSP-compatible platform layer (aligned with our current prototype codebase) while isolating System Core policies for evolution onto dedicated XR host OSes.</p>
+
+      <figure class="ieee-fig span-all">
+        <img src="./diagrams/Fig_01_SpatialOS_Layered_OS_Architecture_IEEE_BW.svg" alt="Fig. 1 Layered OS Architecture" />
+        <figcaption><strong>Fig. 1.</strong> Layered Operating System Architecture of SpatialOS (Revision 2.1), illustrating ecosystem applications and connectors above the 12 core subsystems, explicit System Core resource policies, DAL capability contracts, and the inherited Android/Linux host foundation.</figcaption>
+      </figure>
+
+      <div class="table-wrap span-all">
+        <div class="table-title">TABLE III. Canonical 12-Subsystem, System Core, and Inherited Base OS Authoritative Ownership Matrix</div>
+        <table class="ieee-table">
+          <thead>
+            <tr>
+              <th style="width:20%">Subsystem / Layer</th>
+              <th style="width:36%">Authoritative Scope &amp; Ownership Boundary</th>
+              <th style="width:44%">Canonical Modules (Identifiers Preserved)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>01. Experience Layer</strong></td><td>Spatial home, AR/MR/VR continuum, clutter caps, alerts</td><td><code>01.1</code> ShellCompositor, <code>01.2</code> WorkspaceMgr, <code>01.3</code> AdaptiveModality, <code>01.4</code> AlertRouter, <code>01.5</code> ProfileCoord</td></tr>
+            <tr><td><strong>02. App &amp; Interaction</strong></td><td>App sandbox lifecycle, multimodal fusion, UI toolkit, IPC</td><td><code>02.1</code> LifecycleMgr, <code>02.2</code> MultimodalFusion, <code>02.3</code> SpatialUIKit, <code>02.4</code> Ergonomics, <code>02.5</code> IntentBroker</td></tr>
+            <tr><td><strong>03. Spatial Runtime</strong></td><td>VIO pose prediction, 5-level transforms, anchors, slew filter</td><td><code>03.1</code> Odometry, <code>03.2</code> FrameHierarchy, <code>03.3</code> AnchorSvc, <code>03.4</code> HitTest, <code>03.5</code> DriftCompensator</td></tr>
+            <tr><td><strong>04. World Model</strong></td><td><strong>Authoritative owner</strong> of geometry, LOD mesh, CAD twins, topology</td><td><code>04.1</code> EntityGraph, <code>04.2</code> MeshStore, <code>04.3</code> TwinRegistry, <code>04.4</code> TopologyEngine, <code>04.5</code> WorldDiffSync</td></tr>
+            <tr><td><strong>05. Rendering Engine</strong></td><td>Stereo scanout, pass-through blend, occlusion, quality scaling</td><td><code>05.1</code> StereoScheduler, <code>05.2</code> PassThroughComp, <code>05.3</code> OcclusionSolver, <code>05.4</code> Vector3DRender, <code>05.5</code> QualityScaler</td></tr>
+            <tr><td><strong>06. Perception Engine</strong></td><td><strong>Split into 5 internal services</strong> (quarantine kept in <code>11</code>)</td><td><code>06.1</code> DepthProc, <code>06.2</code> SceneMesh, <code>06.3</code> Object/PartPose, <code>06.4</code> Gaze/Hand, <code>06.5</code> OCR/GaugeReader</td></tr>
+            <tr><td><strong>07. AI Context Engine</strong></td><td>Trust-partitioned packets, memory, repair planner, gate</td><td><code>07.1</code> ContextAssembler, <code>07.2</code> MemoryOrch, <code>07.3</code> PlannerCore, <code>07.4</code> RepairAgent, <code>07.5</code> SafetyGate</td></tr>
+            <tr><td><strong>08. Knowledge System</strong></td><td><strong>Authoritative owner</strong> of Asset Registry, SOPs, P&amp;IDs, markups</td><td><code>08.1</code> DocIngestion, <code>08.2</code> MarkupBinder, <code>08.3</code> HybridRetriever, <code>08.4</code> VersionedVault, <code>08.5</code> ReportGen</td></tr>
+            <tr><td><strong>09. Platform Services</strong></td><td>Storage, sync, identity, typed QoS bus, plugin/SCADA sandbox</td><td><code>09.1</code> EncryptedStore, <code>09.2</code> SyncResolver, <code>09.3</code> IdentitySvc, <code>09.4</code> QoS Bus, <code>09.5</code> PluginHost</td></tr>
+            <tr><td><strong>System Core</strong></td><td>Scheduling policies, memory, CPU/GPU/NPU budgets, thermal, OTA</td><td>Core Pinning, Cache Eviction, Background App Suspension, Thermal Governor, Crash Watchdog</td></tr>
+            <tr><td><strong>10. DAL</strong></td><td>Hardware capability discovery (<code>CapabilityProfile</code>) &amp; interfaces</td><td><code>10.1</code> SensorHost, <code>10.2</code> BiometricBridge, <code>10.3</code> Display/Optics, <code>10.4</code> AudioRouter, <code>10.5</code> PowerGov</td></tr>
+            <tr><td><strong>Base OS Foundation</strong></td><td><strong>External / Inherited</strong> kernel, vendor drivers &amp; firmware</td><td>Android/AOSP or Linux/RTOS Kernel, MMU, Vendor GPU/NPU/Cam Drivers, Power Rails</td></tr>
+            <tr><td><strong>11. Security &amp; Safety</strong></td><td><strong>Non-bypassable governance</strong> across all layers &amp; planes</td><td><code>11.1</code> EnclaveGate, <code>11.2</code> Redaction, <code>11.3</code> PrivacyLED Loop, <code>11.4</code> Conflict/SafetyMon, <code>11.5</code> AuditLog</td></tr>
+            <tr><td><strong>12. Dev Ecosystem</strong></td><td>SDK contracts, 6DoF fault sim, CAD toolchain, app certifier</td><td><code>12.1</code> SDK, <code>12.2</code> Simulator, <code>12.3</code> AssetToolchain, <code>12.4</code> Profiler, <code>12.5</code> AppCertRegistry</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="subsec">B. Capability-Driven Hardware Abstraction (<code>10 DAL</code>)</h3>
+      <p class="noindent">Because SpatialOS headsets span optical see-through smart glasses to multi-sensor mixed-reality goggles, <code>10 DAL</code> advertises a runtime <code>CapabilityProfile</code> distinguishing required sensors from optional accelerators and providing deterministic fallbacks (TABLE IV).</p>
+
+      <div class="table-wrap span-all">
+        <div class="table-title">TABLE IV. Generic Headset Hardware Lexicon, Required vs. Optional Capabilities &amp; Fallbacks</div>
+        <table class="ieee-table">
+          <thead>
+            <tr>
+              <th style="width:24%">Generic Hardware Class</th>
+              <th style="width:12%">Requirement</th>
+              <th style="width:36%">Standardized <code>10 DAL</code> Interface Contract</th>
+              <th style="width:28%">Fallback When Optional Sensor Absent</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>IMU &amp; World-Tracking Cameras</td><td><strong>Required</strong></td><td>Monotonic ns-stamped IMU accel/gyro + calibrated optical buffers</td><td>Mandatory baseline for 6DoF tracking</td></tr>
+            <tr><td>Optical Display &amp; Compute/PMU</td><td><strong>Required</strong></td><td>Refresh rate, vsync timestamps, stereo submit, thermal/SoC telemetry</td><td>Managed via System Core thermal scaling</td></tr>
+            <tr><td>Pass-Through Camera &amp; Depth</td><td><strong>Optional</strong></td><td>Rectified stereo RGB + metric depth map w/ confidence mask</td><td>Optical AR mode; neural depth (<code>06.1</code>) w/ higher &Sigma;</td></tr>
+            <tr><td>Eye-Gaze &amp; Hand Optical Sensors</td><td><strong>Optional</strong></td><td>3D gaze ray (<em>B</em>), 26-joint hand skeleton, pinch confidence</td><td>Head-gaze reticle + voice/haptic confirmation</td></tr>
+            <tr><td>Optical Shutter &amp; Neural Accel.</td><td><strong>Optional</strong></td><td>Dimming alpha + <strong>hardwired fail-open watchdog</strong>; NPU queue</td><td>Software vignette (<code>05.2</code>); CPU/GPU fallback</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- SECTION IV -->
+      <h2 class="sec">IV. Core Subsystem Specifications (01&ndash;12)</h2>
+      <p class="noindent"><strong>Experience (<code>01</code>) &amp; App Framework (<code>02</code>):</strong> Subsystem <code>01</code> composites the spatial workspace while enforcing peripheral alert placement (<code>01.4</code>) and distinct badges separating manufacturer-approved steps from AI suggestions (<code>01.3</code>). Subsystem <code>02</code> isolates app sandboxes, aligns panels inside comfortable vergence zones (0.6&ndash;3.0 m in <code>02.4</code>), and fuses gaze, pinch, voice, and haptic inputs (<code>02.2</code>).</p>
+      <p><strong>Runtime (<code>03</code>), World Model (<code>04</code>) &amp; Rendering (<code>05</code>):</strong> Subsystem <code>03</code> maintains smooth odometry and anchor persistence; <code>04</code> owns facility geometry, multi-LOD world meshes, aligned CAD digital twins, and causal graph relationships (<code>feeds_fluid_to</code>, <code>electrically_isolates</code>); <code>05</code> guarantees stereo reprojection, foreground hand/pipe occlusion masks (<code>05.3</code>), direct vector text rendering (<code>05.4</code>), and thermal quality scaling (<code>05.5</code>).</p>
+      <p><strong>Split Perception Engine (<code>06</code>):</strong> To eliminate scheduling bottlenecks across heterogeneous workloads, <code>06</code> separates five internal services: <code>06.1</code> Sensor/Depth Conditioning, <code>06.2</code> Scene Meshing, <code>06.3</code> Object &amp; 6DoF Sub-Part Pose Estimation, <code>06.4</code> Low-Latency Hand &amp; Gaze Tracking, and <code>06.5</code> On-Demand OCR &amp; Visual Gauge Extraction, while keeping untrusted text quarantine strictly inside <code>11.2</code>.</p>
+      <p><strong>AI (<code>07</code>), Knowledge (<code>08</code>), Platform (<code>09</code>) &amp; Ecosystem (<code>12</code>):</strong> Subsystem <code>08</code> exclusively owns versioned P&amp;IDs, SOP baselines, asset serial records, and field reports; <code>07</code> orchestrates context-partitioned reasoning via local NPUs or authorized edge endpoints without touching tracking loops; <code>09</code> delivers encrypted persistence, vector-clock offline sync [13], role identity, QoS bus routing, and plugin isolation; <code>12</code> supports off-device simulation, metric CAD normalization, telemetry profiling, and certification.</p>
+
+      <!-- SECTION V -->
+      <h2 class="sec">V. Runtime Pipelines, Dependencies &amp; Memory</h2>
+
+      <h3 class="subsec">A. Hardware-to-Photon &amp; Environment-to-XR Flow</h3>
+      <p class="noindent">As illustrated in Fig. 2 and specified in TABLE V, lock-free SPSC ring buffers carry raw hardware-timestamped sensor buffers across <code>11.1</code> enclaves straight through <code>03</code> and <code>05</code> so late-stage reprojection never stalls waiting on Scene Reconstruction, OCR, or Plane C AI reasoning.</p>
+
+      <figure class="ieee-fig span-all">
+        <img src="./diagrams/Fig_02_Hardware_to_Photon_Pipeline_IEEE_BW.svg" alt="Fig. 2 Hardware to Photon Pipeline" />
+        <figcaption><strong>Fig. 2.</strong> Multi-plane Hardware-to-Photon and Environment-to-XR pipeline separating six timing frequencies, isolating Plane A scanout from split reactive/async Plane B tasks and illustrative best-effort Plane C AI processing.</figcaption>
+      </figure>
+
+      <div class="table-wrap span-all">
+        <div class="table-title">TABLE V. Canonical Cross-Subsystem Data Contracts and Overload Shedding Policies</div>
+        <table class="ieee-table">
+          <thead>
+            <tr>
+              <th style="width:22%">Channel Path</th>
+              <th style="width:32%">Payload Contract</th>
+              <th style="width:22%">Channel Type</th>
+              <th style="width:24%">Overload / Backpressure Policy</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>10.1 &rarr; 03.1 &rarr; 05.1</code></td><td>Timestamped IMU/Cam + <sup>L</sup><b>T</b><sub>B</sub>(<i>t</i>) + Stereo Frame</td><td>Lock-Free SPSC Ring (Plane A)</td><td>Overwrite oldest sample; zero blocking alloc</td></tr>
+            <tr><td><code>06.1/06.2 &rarr; 05.3</code></td><td>Foreground depth &amp; dynamic occlusion mask</td><td>Atomic Snapshot (Plane A/B)</td><td>Reuse previous valid mask on Plane B miss</td></tr>
+            <tr><td><code>06.4/02.2 &rarr; 01/07</code></td><td>Fused <code>SpatialIntent</code> (Select/Confirm/Abort)</td><td>Priority Event Queue (Plane B Fast)</td><td>Protect Safety/Abort; throttle hover events</td></tr>
+            <tr><td><code>06.5 &rarr; 11.2 &rarr; 07.1</code></td><td>Redacted gauge values &amp; <code>UntrustedEnvText</code></td><td>Enclave Policy Channel (Plane C)</td><td>Fail-closed frame drop if redactor unavailable</td></tr>
+            <tr><td><code>09.5 SCADA &rarr; 07.1</code></td><td>Read-only <code>(tag, val, timestamp_ns, Quality)</code></td><td>Async Polled Bus (Plane C)</td><td>Flag <code>Stale</code>/<code>Unavailable</code>; mandate manual check</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="subsec">B. Coordinate Provenance, WAL vs. Dual-Slot &amp; Acyclic DAG</h3>
+      <p class="noindent">Fig. 3 establishes strict <strong>Tier 1 &rarr; Tier 4 provenance promotion</strong> (TABLE VI): transient detections never overwrite persistent facility world truth without relocalized &Sigma; bounds and explicit verification. Under <code>09.1</code>, the append-only <strong>Transaction WAL</strong> (step/reading history) is separated from the ping-pong <strong>Dual-Slot Atomic Commit</strong> (power-loss immunity), while conflicting safety tags always block operation rather than auto-merging. Furthermore, Fig. 5 eliminates circular dependencies across <code>03</code>, <code>04</code>, and <code>08</code> via immutable IDs and verifies that Plane A has zero dependency on AI or network subsystems.</p>
+
+      <figure class="ieee-fig span-all">
+        <img src="./diagrams/Fig_03_Coordinate_Math_and_4Tier_Memory_IEEE_BW.svg" alt="Fig. 3 Coordinate Math and 4-Tier Memory" />
+        <figcaption><strong>Fig. 3.</strong> Five-level right-handed metric coordinate transformation chain using column-vector notation (<sup>W</sup><b>T</b><sub>S</sub>), paired with single-owner four-tier memory provenance rules, separated WAL and dual-slot atomic persistence, and deterministic safety conflict blocking.</figcaption>
+      </figure>
+
+      <div class="table-wrap span-all">
+        <div class="table-title">TABLE VI. Four-Tier Spatial Memory Provenance, Persistence, and Recovery Architecture</div>
+        <table class="ieee-table">
+          <thead>
+            <tr>
+              <th style="width:16%">Memory Tier</th>
+              <th style="width:20%">Owner &amp; Scope</th>
+              <th style="width:36%">Provenance &amp; Promotion Policy</th>
+              <th style="width:28%">Failure / Offline Recovery</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Tier 1 (Working)</strong></td><td><code>07.2</code> (Frame <em>L</em>)</td><td>Tagged w/ &Sigma;, <code>timestamp_ns</code>, <code>UntrustedEnvText</code>; never auto-promoted</td><td>Purged on restricted-zone exit</td></tr>
+            <tr><td><strong>Tier 2 (World)</strong></td><td><code>04</code> (Anchors by <code>03</code>)</td><td><code>Candidate</code> objects need relocalization + approval to persist</td><td>LOD flash tiles; causal diff queue</td></tr>
+            <tr><td><strong>Tier 3 (Workflow)</strong></td><td><code>07.2 + 09.1 + 11.4</code></td><td>Append WAL + Dual-Slot Commit; <strong>proves log integrity only</strong></td><td>Resumes exact step on battery swap</td></tr>
+            <tr><td><strong>Tier 4 (Vault)</strong></td><td><code>08.1&ndash;08.5</code></td><td>Cryptographic hash + serial match; superseded SOPs <strong>blocked</strong></td><td>Encrypted air-gapped manuals</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <figure class="ieee-fig span-all">
+        <img src="./diagrams/Fig_05_Dependency_DAG_and_Repo_Status_IEEE_BW.svg" alt="Fig. 5 Acyclic Dependency DAG and Repo Status" />
+        <figcaption><strong>Fig. 5.</strong> Acyclic module dependency graph isolating the real-time Plane A critical path from asynchronous AI reasoning, resolving World/Knowledge cycles via immutable identifiers, and annotating repository-inspected implementation maturity (runtime benchmarking pending where noted).</figcaption>
+      </figure>
+
+      <!-- SECTION VI -->
+      <h2 class="sec">VI. Industrial Equipment Inspection &amp; Repair Case</h2>
+      <p class="noindent">Fig. 4 demonstrates all 12 subsystems cooperating safely during complex industrial machinery/pipe servicing: (1) <code>06.3</code>/<code>06.5</code> scan component poses and stamped serial plates, quarantining OCR text inside <code>11.2</code>; (2) <code>07.1</code> queries <code>04.4</code> causal isolation topology and <code>08.4</code> Asset Registry, blocking presentation if an SOP is outdated or superseded; (3) <code>09.5</code> ingests <strong>read-only</strong> PLC/SCADA telemetry (actuation requires external IEC 61508 safety PLCs [10]) with freshness flags&mdash;mandating manual gauge readings when air-gapped or stale; (4) AI output is visibly badged <em>AI Suggestion</em> separately from authoritative procedures, while <code>11.4</code> blocks high-covariance/aliasing overlays (Invariant 2); and (5) consistent with OSHA 1910.147 LOTO [11], the operator and physical controls independently verify hazardous-energy isolation before <code>11.5</code> signs the immutable audit record.</p>
+
+      <figure class="ieee-fig span-all">
+        <img src="./diagrams/Fig_04_Industrial_Inspection_Repair_Sequence_IEEE_BW.svg" alt="Fig. 4 Industrial Inspection Repair Sequence" />
+        <figcaption><strong>Fig. 4.</strong> Cross-subsystem industrial equipment inspection and repair sequence enforcing read-only PLC/SCADA freshness checks, authoritative SOP revision blocking, visible separation of AI recommendations from approved procedures, and independent physical isolation verification.</figcaption>
+      </figure>
+
+      <!-- SECTION VII -->
+      <h2 class="sec">VII. Security, Privacy &amp; Safety Governance</h2>
+      <p class="noindent">Because head-worn gaze, hand, camera, and audio streams reveal highly sensitive biometric and proprietary plant data, Governance (<code>11</code>) enforces non-bypassable controls across all execution planes (TABLE VII). Raw DMA buffers stay locked inside hardware enclaves (<code>11.1</code>), electrical privacy-LED parity cuts sensor power immediately upon discrepancy (<code>11.3</code>), and fail-closed redaction (<code>11.2</code>) scrubs bystander faces and displays before data exits to storage or sync.</p>
+
+      <div class="table-wrap">
+        <div class="table-title">TABLE VII. Security Threats &amp; Safety Mitigations</div>
+        <table class="ieee-table">
+          <thead>
+            <tr>
+              <th>Threat / Hazard</th>
+              <th>Governance Control (<code>11</code>)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Biometric scraping</td><td><code>11.1</code> DMA enclave + <code>11.3</code> privacy-LED rail cut</td></tr>
+            <tr><td>Indirect prompt injection [9]</td><td><code>11.2</code> <code>UntrustedEnvText</code> quarantine</td></tr>
+            <tr><td>Valve aliasing hazard</td><td>Invariant 2: Suppress 3D arrows; require serial check</td></tr>
+            <tr><td>Conflicting SOP tags</td><td>Invariant 4: Block step (never LWW auto-merge)</td></tr>
+            <tr><td>VR stall / physical hazard</td><td>Invariants 1 &amp; 3: Hardware fail-open shutter release</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- SECTION VIII -->
+      <h2 class="sec">VIII. Prototype Audit, Target Budgets &amp; Limitations</h2>
+
+      <h3 class="subsec">A. Repository-Inspected Implementation Status</h3>
+      <p class="noindent">To avoid overclaiming unbuilt functionality, we report the static repository audit of our current workspace: <strong>Implemented / Partial</strong> code resides in the Android Kotlin prototype (<code>app/</code> + <code>engine/</code>), featuring live ARCore 6DoF VIO (<code>ArTrackingEngine.kt</code>), Filament PBR rendering (SceneView), real MediaPipe 21-landmark hand tracking (<code>HandTrackingPipeline.kt</code>), raycast/gesture menus, section cuts, and local <code>.glb</code> engine inspection, alongside C# stereo/UI assemblies in <code>CardboardXR/</code> (Unity 6). Conversely, <code>MonocularDepthEstimator.kt</code> (constant 1.5 m depth), <code>SelfieSegmentor.kt</code> (constant mask), <code>OpenXrSession.kt</code> (state machine without JNI), <code>PoseSyncClient.kt</code> (no network socket), and <code>DisassemblyWorkflow.kt</code> (static 6-step list) are verified <strong>Prototype Stubs</strong>, while System Core, hardware enclaves, dual-slot WAL, and SCADA integration remain <strong>Designed / Proposed</strong> (TABLE VIII).</p>
+
+      <h3 class="subsec">B. Explicit Limitations</h3>
+      <p>SpatialOS has not yet replaced an underlying Android/Linux kernel; thermal contention across multi-hour concurrent NPU perception and LLM inference has not been empirically measured on reference XR silicon; and optical headset cameras remain strictly line-of-sight sensors requiring external SCADA or physical tools to measure internal occluded machine states.</p>
+
+      <div class="table-wrap span-all">
+        <div class="table-title">TABLE VIII. Target Operational Budgets vs. Current Repository Verification Status</div>
+        <table class="ieee-table">
+          <thead>
+            <tr>
+              <th style="width:28%">Performance / Reliability Metric</th>
+              <th style="width:24%">Target Design Budget</th>
+              <th style="width:22%">Repo-Inspected Status</th>
+              <th style="width:26%">Planned Verification Method</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>End-to-End Motion-to-Photon Latency</td><td>&lt; 11&ndash;16 ms (Dedicated XR Silicon)</td><td><code>PENDING BENCHMARK</code></td><td>Photodiode + motion-rig optical instrumentation [12]</td></tr>
+            <tr><td>IMU Sampling / Pose-Predict Rate</td><td>400&ndash;1000 Hz / 90&ndash;240 Hz</td><td><code>PARTIAL</code> (ARCore) / <code>DESIGNED</code></td><td>Monotonic timestamp delta profiler (<code>12.4</code>)</td></tr>
+            <tr><td>Plane B Fast-Path (Hands / Occlusion)</td><td>&le; 16&ndash;33 ms soft target</td><td><code>PARTIAL</code> (MediaPipe live; depth stub)</td><td>Dynamic hand-mask IoU &amp; frame-drop rate</td></tr>
+            <tr><td>WAL Resume &amp; Safety Conflict Block</td><td>0 lost steps; 100% conflict block</td><td><code>PROPOSED</code></td><td>Fault-injection power-loss &amp; conflict harness (<code>12.2</code>)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- SECTION IX -->
+      <h2 class="sec">IX. Seven-Phase Implementation Roadmap</h2>
+      <div class="table-wrap span-all">
+        <div class="table-title">TABLE IX. Phased SpatialOS Implementation Roadmap &amp; Measurable Acceptance Gates</div>
+        <table class="ieee-table">
+          <thead>
+            <tr>
+              <th style="width:8%">Phase</th>
+              <th style="width:22%">Focus &amp; Prerequisites</th>
+              <th style="width:36%">Deliverables &amp; Dependencies</th>
+              <th style="width:34%">Measurable Acceptance Criteria</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>1</strong></td><td>Platform Foundation (Host OS)</td><td><code>System Core</code> budgets, <code>10 DAL CapabilityProfile</code>, <code>09.4</code> QoS bus, <code>09.1</code> WAL+Dual-Slot</td><td>Cold boot &lt; 5 s; clean missing-sensor degrade; zero WAL corruption under brownouts</td></tr>
+            <tr><td><strong>2</strong></td><td>Runtime &amp; Rendering (Ph. 1)</td><td><code>03.1/03.2</code> <sup>W</sup><b>T</b><sub>S</sub> chain, <code>05.1</code> reprojection, <code>10.3</code> optical watchdog</td><td>MTP budget &lt; 16 ms on XR ref hardware; 0 visual snaps on loop closure</td></tr>
+            <tr><td><strong>3</strong></td><td>Perception &amp; UI (Ph. 2)</td><td>Split <code>06.1&ndash;06.5</code> (real depth+hands), <code>02.2</code> fusion, <code>01</code> shell</td><td>Foreground hand occlusion error &lt; 10 mm; Plane A MTP unaffected by <code>06</code></td></tr>
+            <tr><td><strong>4</strong></td><td>World &amp; Persistence (Ph. 2&ndash;3)</td><td><code>04</code> entity graph, LOD mesh paging, <code>03.3</code> anchors, <code>09.2</code> offline sync</td><td>Relocalization &lt; 2 s; two headsets agree on shared world &lt; 20 mm</td></tr>
+            <tr><td><strong>5</strong></td><td>AI &amp; Industrial Info (Ph. 4)</td><td><code>08</code> Asset/SOP vault, <code>07</code> planner, <code>09.5</code> read-only SCADA bridge</td><td>100% OCR injection containment; seamless air-gapped NPU fallback</td></tr>
+            <tr><td><strong>6</strong></td><td>Security &amp; Thermal (Ph. 3&ndash;5)</td><td><code>11</code> DMA enclaves, LED parity cut, conflict block, <code>05.5</code> thermal scaler</td><td>LED disconnect cuts sensor rail &lt; 5 ms; conflicting SOPs block 100%</td></tr>
+            <tr><td><strong>7</strong></td><td>Ecosystem &amp; Ports (Ph. 6)</td><td><code>12.1</code> public SDK, <code>12.2</code> 6DoF fault sim, <code>12.5</code> app certifier</td><td>Certified app + SCADA connector run unmodified across &ge;2 headset profiles</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- SECTION X -->
+      <h2 class="sec">X. Comparative Positioning &amp; Conclusion</h2>
+      <div class="table-wrap span-all">
+        <div class="table-title">TABLE X. Architectural Comparison Against Legacy Platforms and Monolithic AR Systems</div>
+        <table class="ieee-table">
+          <thead>
+            <tr>
+              <th style="width:20%">Architectural Axis</th>
+              <th style="width:20%">Legacy Mobile OS</th>
+              <th style="width:20%">Closed Vendor XR OS</th>
+              <th style="width:18%">Monolithic AR App</th>
+              <th style="width:22%"><strong>SpatialOS (Rev. 2.1)</strong></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Scheduling Isolation</td><td>Best-effort 2D scheduler</td><td>Closed proprietary runtime</td><td>Render/ML contention</td><td><strong>Plane A / Split Plane B / Plane C + System Core</strong></td></tr>
+            <tr><td>Hardware Portability</td><td>2D screen/touch HAL</td><td>Vendor-locked silicon</td><td>ARCore device-bound</td><td><strong>CapabilityProfile (<code>10 DAL</code>) Optional Sensors</strong></td></tr>
+            <tr><td>Math &amp; Memory Truth</td><td>App-local scene tree</td><td>Room-level session mesh</td><td>Single-session anchors</td><td><strong>Column-vector <sup>W</sup><b>T</b><sub>S</sub> + 4-Tier Provenance</strong></td></tr>
+            <tr><td>Industrial &amp; AI Safety</td><td>Unbounded chatbot plugins</td><td>Limited plant telemetry</td><td>Static hardcoded steps</td><td><strong>Read-Only SCADA, OCR Quarantine, Conflict Block</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="noindent"><strong>Conclusion:</strong> SpatialOS provides a technically bounded, modular operating system architecture unifying spatial computing, real-world reconstruction, and safety-verified AI guidance across heterogeneous headset platforms. By isolating six timing metrics across asynchronous and real-time execution planes, formalizing <em>SE</em>(3) coordinate chains and single-owner memory promotion, explicitly separating an OS resource core above inherited host kernels, and grounding every operational claim against static repository inspection, Revision 2.1 establishes a rigorous foundation for academic dissemination and phased systems engineering.</p>
+
+      <h2 class="sec">References</h2>
+      <ol class="refs">
+        <li>P. Milgram and F. Kishino, &ldquo;A taxonomy of mixed reality visual displays,&rdquo; <em>IEICE Trans. Inf. Syst.</em>, vol. E77-D, no. 12, pp. 1321&ndash;1329, Dec. 1994.</li>
+        <li>The Khronos Group, <em>The OpenXR 1.1 Specification</em>, Khronos OpenXR Working Group Standard, Apr. 2024.</li>
+        <li>B. Jones, R. Cabanier, M. Goregaokar, and N. Waliczek, Eds., <em>WebXR Device API Specification</em>, W3C Immersive Web Working Group.</li>
+        <li>Alliance for OpenUSD (AOUSD), <em>OpenUSD Core Specification 1.0</em>, Linux Foundation / AOUSD Core Spec Working Group, Dec. 2025.</li>
+        <li>T. Qin, P. Li, and S. Shen, &ldquo;VINS-Mono: A robust and versatile monocular visual-inertial state estimator,&rdquo; <em>IEEE Trans. Robot.</em>, vol. 34, no. 4, pp. 1004&ndash;1020, Aug. 2018.</li>
+        <li>C. Campos, R. Elvira, J. J. G&oacute;mez Rodr&iacute;guez, J. M. M. Montiel, and J. D. Tard&oacute;s, &ldquo;ORB-SLAM3: An accurate open-source library for visual, visual&ndash;inertial, and multimap SLAM,&rdquo; <em>IEEE Trans. Robot.</em>, vol. 37, no. 6, pp. 1874&ndash;1890, Dec. 2021.</li>
+        <li>F. Zhang, V. Bazarevsky, A. Vakunov, A. Tkachenka, G. Sung, C.-L. Chang, and M. Grundmann, &ldquo;MediaPipe Hands: On-device real-time hand tracking,&rdquo; in <em>Proc. CVPR Workshop on CVARVR</em>, 2020.</li>
+        <li>P. Lewis et al., &ldquo;Retrieval-augmented generation for knowledge-intensive NLP tasks,&rdquo; in <em>Adv. Neural Inf. Process. Syst. (NeurIPS)</em>, vol. 33, pp. 9459&ndash;9474, 2020.</li>
+        <li>K. Greshake, S. Abdelnabi, S. Mishra, C. Endres, T. Holz, and M. Fritz, &ldquo;Not what you&rsquo;ve signed up for: Compromising real-world LLM-integrated applications with indirect prompt injection,&rdquo; in <em>Proc. ACM AISec</em>, 2023.</li>
+        <li>IEC, <em>IEC 61508: Functional Safety of Electrical/Electronic/Programmable Electronic Safety-Related Systems</em>, Geneva, Switzerland.</li>
+        <li>OSHA, <em>29 CFR 1910.147: The Control of Hazardous Energy (Lockout/Tagout)</em>, U.S. Dept. of Labor.</li>
+        <li>P. Lincoln, A. Blate, M. Singh, T. Whitted, A. State, A. Lastra, and H. Fuchs, &ldquo;From motion to photons in 80 microseconds: Towards minimal latency for virtual and augmented reality,&rdquo; <em>IEEE Trans. Vis. Comput. Graph.</em>, vol. 22, no. 4, pp. 1367&ndash;1376, Apr. 2016.</li>
+        <li>M. Shapiro, N. Pregui&ccedil;a, C. Baquero, and M. Zawirski, &ldquo;Conflict-free replicated data types,&rdquo; in <em>Proc. SSS 2011</em>, LNCS vol. 6976, pp. 386&ndash;400, Springer, 2011.</li>
+      </ol>
+
+    </div>
+  </div>
+
+</body>
+</html>
