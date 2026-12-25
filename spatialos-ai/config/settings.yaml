@@ -1,0 +1,76 @@
+server:
+  host: "127.0.0.1"
+  port: 8000
+  ws_path: "/ws/live-hud"
+
+plugins:
+  brain_llm: "ollama"
+  wake_word: "local_phrase"
+  stt: "faster_whisper"
+  tts: "edge_dispatcher"
+  rag: "multimodal_vault"
+  memory: "explicit_sqlite"
+
+ollama:
+  base_url: "http://127.0.0.1:11434"
+  models_dir: "D:\\OllamaModels"
+  vision_model: "qwen3.5:4b"
+  text_model: "qwen3.5:4b"
+  think: false
+  num_predict: 512
+  temperature: 0.2
+  keep_alive: "2m"
+  timeout_sec: 90.0
+
+voice:
+  wake_phrase: "hey spatial"
+  local_commands:
+    sleep:
+      - "sleep"
+      - "go to sleep"
+    stop_speaking:
+      - "stop speaking"
+      - "stop talking"
+      - "be quiet"
+      - "mute"
+    close_box:
+      - "close box"
+      - "hide box"
+      - "dismiss"
+    cancel:
+      - "cancel"
+      - "abort"
+  active_listen_sec: 10.0
+  stt_model_size: "tiny"
+  stt_device: "cpu"
+  stt_compute_type: "int8"
+  stt_language: "en"
+  voice_auto_send_sec: 5.0
+  tts_max_chars: 1500
+  sample_rate: 16000
+
+camera:
+  max_image_px: 720
+  max_upload_bytes: 5242880
+  jpeg_quality: 82
+
+paths:
+  vault_dir: "rag_system/vault"
+  data_dir: "data"
+  captures_dir: "data/captures"
+  memory_db_path: "data/spatialos_memory.db"
+
+agent:
+  max_tool_hops: 3
+  web_max_results: 4
+  web_fetch_max_bytes: 65536
+  web_timeout_sec: 10.0
+
+database:
+  backend: "postgresql"
+  host: "127.0.0.1"
+  port: 5432
+  user: "postgres"
+  database: "spatialos_ai"
+  pool_size: 5
+  auto_create_schema: true

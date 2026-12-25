@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpatialOS-AI — Laptop HUD</title>
+  <link rel="stylesheet" href="/laptop-assets/laptop_styles.css" />
+</head>
+<body>
+  <div id="camera-stage">
+    <video id="camera-video" autoplay playsinline muted></video>
+    <div id="camera-fallback" class="hidden">
+      <div class="fallback-badge">Camera permission needed or unavailable — use Upload</div>
+    </div>
+  </div>
+
+  <div id="intro-overlay" role="status" aria-live="polite">
+    <div class="intro-wordmark">SpatialOS</div>
+    <div class="intro-sub">Context-Aware Spatial Intelligence</div>
+  </div>
+
+  <header id="top-bar">
+    <div class="brand-pill">
+      <span class="brand-name">SpatialOS</span>
+      <span id="status-dot" class="status-dot sleeping"></span>
+      <span id="status-text" class="status-label">Connecting...</span>
+      <span class="pill-divider"></span>
+      <button id="btn-toggle-media" type="button" class="panel-toggle-pill" aria-pressed="false">Media: OFF</button>
+      <button id="btn-toggle-chat" type="button" class="panel-toggle-pill" aria-pressed="false">Chat: OFF</button>
+      <button id="btn-toggle-autolisten" type="button" class="panel-toggle-pill active" aria-pressed="true">Auto-Listen: ON</button>
+    </div>
+
+    <div class="top-actions">
+      <label class="hud-btn secondary" for="upload-input" title="Load photo anchor">
+        Upload
+        <input id="upload-input" type="file" accept="image/*" class="hidden" />
+      </label>
+      <button id="btn-capture-save" type="button" class="hud-btn secondary" title="Capture and save to disk">Save</button>
+      <button id="btn-capture" type="button" class="hud-btn primary">Capture</button>
+    </div>
+  </header>
+
+  <aside id="hud-stack" aria-live="polite">
+    <section id="media-card" class="hud-card hidden" aria-label="Media panel">
+      <div class="card-header">
+        <div class="card-title-group">
+          <span class="card-title">Media</span>
+          <span id="media-badge" class="badge hidden">0</span>
+        </div>
+        <div class="card-actions">
+          <label class="mini-action-btn" for="vault-upload-input" title="Add file to RAG Vault">
+            +Vault
+            <input id="vault-upload-input" type="file" class="hidden" />
+          </label>
+          <button id="btn-prev-media" type="button" class="mini-action-btn">Prev</button>
+          <button id="btn-next-media" type="button" class="mini-action-btn">Next</button>
+          <button id="btn-hide-media" type="button" class="mini-close-btn">&times;</button>
+        </div>
+      </div>
+
+      <div id="captured-preview-bar" class="captured-preview hidden">
+        <img id="captured-thumb" alt="Captured frame" />
+        <div class="captured-meta">
+          <span class="captured-label">Captured View</span>
+          <span class="captured-sub">Ask below or click Capture</span>
+        </div>
+        <div class="captured-btns">
+          <button id="btn-retake" type="button" class="tiny-btn">Retake</button>
+          <button id="btn-clear-anchor" type="button" class="tiny-btn">Clear</button>
+        </div>
+      </div>
+
+      <div class="media-filter-bar">
+        <button type="button" class="filter-pill active" data-filter="all">All</button>
+        <button type="button" class="filter-pill" data-filter="image">Images</button>
+        <button type="button" class="filter-pill" data-filter="gif">GIFs</button>
+        <button type="button" class="filter-pill" data-filter="video">Video</button>
+        <button type="button" class="filter-pill" data-filter="captures">Captures</button>
+      </div>
+
+      <div id="media-gallery" class="card-body media-gallery">
+        <div class="empty-note">Captured views &amp; visual guides appear here.</div>
+      </div>
+    </section>
+
+    <section id="chat-card" class="hud-card hidden" aria-label="Chat panel">
+      <div class="card-header">
+        <div class="card-title-group">
+          <span class="card-title">Chat</span>
+          <span id="listen-timer-badge" class="timer-pill hidden">10s</span>
+        </div>
+        <div class="card-actions">
+          <button id="btn-prev-chat" type="button" class="mini-action-btn">Prev Chat</button>
+          <button id="btn-new-chat" type="button" class="mini-action-btn">New Chat</button>
+          <button id="btn-hide-chat" type="button" class="mini-close-btn">&times;</button>
+        </div>
+      </div>
+
+      <div id="chat-messages" class="card-body chat-messages"></div>
+
+      <div id="thinking-row" class="thinking-row hidden">
+        <span class="spinner"></span>
+        <span id="thinking-label">Thinking...</span>
+      </div>
+    </section>
+  </aside>
+
+  <footer id="input-dock">
+    <form id="query-form" class="input-pill" autocomplete="off">
+      <button id="btn-mic" type="button" class="dock-btn mic">
+        <span class="mic-dot"></span>
+        <span id="mic-label">Mic</span>
+      </button>
+      <div class="input-wrap">
+        <input id="query-input" type="text" placeholder="Ask about this view, or say 'open media', 'hide chat', 'new chat'..." maxlength="600" />
+        <span id="voice-countdown-badge" class="voice-countdown hidden">5s</span>
+      </div>
+      <button id="btn-send" type="submit" class="dock-btn send">Send</button>
+    </form>
+  </footer>
+
+  <script src="/hud/core/ws_client.js"></script>
+  <script src="/hud/core/camera_bridge.js"></script>
+  <script src="/hud/core/audio_bridge.js"></script>
+  <script src="/hud/core/hud_app.js"></script>
+  <script src="/laptop-assets/laptop_controller.js"></script>
+</body>
+</html>

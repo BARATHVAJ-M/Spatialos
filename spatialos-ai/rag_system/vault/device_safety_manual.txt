@@ -1,0 +1,15 @@
+SpatialOS Device Safety & Hardware Inspection Manual
+======================================================
+
+1. Electrical & ESD Precautions
+- Always disconnect external power and internal lithium-ion battery connectors before servicing internal hardware.
+- Never bridge pins on the motherboard with metal screwdrivers or tweezers.
+- Inspect capacitors for bulging or electrolyte leakage prior to applying power.
+
+2. Thermal & Cooling Maintenance
+- Keep intake vents and heatsink fins free of dust buildup using short bursts of dry compressed air while holding fan blades stationary.
+- Replace dried thermal paste whenever the copper heatpipe assembly is unmounted.
+
+3. Fastener Torque & Chassis Reassembly
+- Keep M2 and M2.5 chassis screws organized by length so long screws are never driven into shallow standoffs.
+- Tighten heatsink retention screws in numbered cross-order sequence until snug.

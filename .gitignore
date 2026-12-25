@@ -2,11 +2,16 @@
 .env
 .env.*
 !.env.example
+spatialos-ai/config/.env
 *.pem
 *.key
 *.cert
 credentials.json
 client_secret.json
+spatialos-ai/data/*.db
+spatialos-ai/data/captures/
+__pycache__/
+.pytest_cache/
 
 # Dependencies
 node_modules/
